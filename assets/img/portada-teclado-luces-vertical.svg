@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 600 800" fill="none">
+  <!-- Key positions match the landscape overlay. The viewBox aligns them to the portrait photo. -->
+  <defs>
+    <g id="key-edges" stroke-linecap="round">
+      <path d="M278 148l24 18 M226 218l27 20 M184 282l45 34 M145 340l56 41 M108 397l61 46 M66 455l36 27"/>
+      <path d="M355 198l26 19 M285 260l23 17 M272 339l24 17 M244 408l26 20 M214 477l22 17 M136 500l45 33" opacity=".86"/>
+      <path d="M416 242l24 17 M350 301l27 19 M334 383l28 20 M300 449l27 19 M262 512l28 21 M207 554l31 23" opacity=".7"/>
+      <path d="M480 286l24 18 M409 345l24 17 M390 425l26 19 M360 491l27 19 M330 557l26 20 M283 608l55 41" opacity=".55"/>
+      <path d="M544 330l24 18 M472 390l27 20 M450 468l25 19 M420 534l25 18 M388 603l26 19" opacity=".4"/>
+    </g>
+    <filter id="spill" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="edge" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+  </defs>
+  <use href="#key-edges" stroke="#a4c3df" stroke-width="8" opacity=".66" filter="url(#spill)"/>
+  <use href="#key-edges" stroke="#e1effb" stroke-width="2.4" opacity=".71" filter="url(#edge)"/>
+</svg>

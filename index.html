@@ -4,35 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Joaquín Sadoc. Desarrollo web, cartas digitales, reservas y soluciones NFC para negocios locales en Chile.">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#111111">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Joaquín Sadoc · Desarrollo web para negocios locales">
   <meta property="og:description" content="Sitios web, cartas digitales, reservas, pantallas y soluciones NFC para negocios locales.">
   <title>Joaquín Sadoc · Desarrollo web para negocios locales</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css?v=catalogo-orbita-fluida">
+  <script src="script.js?v=catalogo-orbita-fluida" defer></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#inicio"><span class="monogram" aria-hidden="true">JS</span> Joaquín Sadoc</a>
-      <nav aria-label="Principal">
-        <a class="nav-projects" href="#proyectos">Proyectos</a>
-        <a class="nav-contact" href="mailto:joakom41@gmail.com" data-whatsapp>Correo <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-  <main id="contenido" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="titulo">
-      <div class="hero-copy">
-        <p class="hero-name">Joaquín Sadoc</p>
-        <h1 id="titulo">Desarrollo web <em>para negocios locales</em></h1>
-        <a class="button primary explore" href="#presentacion">Explorar mi trabajo <span aria-hidden="true">↓</span></a>
+  <main>
+    <div class="cover">
+      <div class="cover-media" aria-hidden="true">
+        <picture class="cover-keyboard">
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/img/portada-teclado-vertical.png" width="1200" height="1600">
+          <img class="cover-image" src="assets/img/portada-teclado.webp" alt="" width="1920" height="1080" fetchpriority="high">
+        </picture>
+        <picture class="cover-light">
+          <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/img/portada-teclado-luces-vertical.svg" width="1200" height="1600">
+          <img class="cover-image" src="assets/img/portada-teclado-luces.svg" alt="" width="1920" height="1080">
+        </picture>
       </div>
-      <div class="hero-graphic" aria-hidden="true">
-        <div class="hero-orbit"></div><div class="hero-orbit"></div><div class="hero-orbit"></div>
-        <div class="hero-mark">JS<span>.</span></div>
+      <header class="cover-header">
+        <nav class="cover-nav" aria-label="Principal">
+          <a href="#inicio">Portafolio personal</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </header>
+      <section class="cover-content" id="contenido" tabindex="-1" aria-labelledby="titulo">
+        <div class="cover-copy">
+          <p class="cover-discipline">Diseño &amp; desarrollo digital</p>
+          <h1 id="titulo">Joaquín Sadoc</h1>
+          <p class="cover-tagline">Ideas que se convierten en soluciones.</p>
+          <a class="cover-explore" href="#servicios">Explorar <span aria-hidden="true"></span></a>
+        </div>
+      </section>
+    </div>
+
+    <section id="servicios" tabindex="-1" class="services" aria-labelledby="servicios-titulo" data-reveal="catalog">
+      <div class="service-studio">
+        <h2 id="servicios-titulo">Catálogo de servicios</h2>
+        <div class="service-carousel">
+          <canvas class="service-scene" aria-hidden="true" hidden></canvas>
+          <ul class="service-list" aria-label="Servicios">
+            <li><h3>Página web</h3><p>Muestra lo que ofrece tu negocio, dónde está y cómo contactarte desde el celular.</p></li>
+            <li><h3>Carta digital</h3><p>Deja que tus clientes consulten los platos y precios antes de pedir.</p></li>
+            <li><h3>Catálogo digital</h3><p>Presenta tus productos o servicios con fotos y detalles para facilitar consultas.</p></li>
+            <li><h3>Sistema de reservas</h3><p>Recibe solicitudes con el día, la hora y la cantidad de personas en un solo lugar.</p></li>
+            <li><h3>Sistema de pantallas</h3><p>Actualiza las promociones o el contenido que se ve en las pantallas de tu local desde un panel web.</p></li>
+          </ul>
+        </div>
+        <div class="service-display" hidden>
+          <div class="service-detail" id="servicio-activo" aria-live="polite" aria-atomic="true"></div>
+          <div class="service-controls">
+            <button type="button" data-service-step="-1" aria-label="Servicio anterior">←</button>
+            <button type="button" data-service-step="1" aria-label="Servicio siguiente">→</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -40,39 +72,6 @@
       <p>Soy estudiante de Informática en Chile. Creo sitios y herramientas para que tus clientes puedan conocer tu negocio, revisar la carta o reservar desde el celular.</p>
       <a class="text-link" href="#proyectos">Ir a los proyectos <span aria-hidden="true">↓</span></a>
     </div>
-
-    <section id="servicios" class="services wrap" aria-labelledby="servicios-titulo" data-reveal>
-      <div class="section-heading"><h2 id="servicios-titulo">¿Qué puedo hacer por tu negocio?</h2></div>
-      <div class="service-studio">
-        <ul class="service-list" aria-label="Servicios">
-          <li data-service="web"><h3>Sitios web</h3><p>Muestra lo que ofrece tu negocio, dónde está y cómo contactarte desde el celular.</p></li>
-          <li data-service="carta"><h3>Cartas digitales</h3><p>Deja que tus clientes consulten los platos y precios antes de pedir.</p></li>
-          <li data-service="catalogo"><h3>Catálogos</h3><p>Presenta tus productos o servicios con fotos y detalles para facilitar consultas.</p></li>
-          <li data-service="reservas"><h3>Sistemas de reservas</h3><p>Recibe solicitudes con el día, la hora y la cantidad de personas en un solo lugar.</p></li>
-          <li data-service="pantallas"><h3>Administración de pantallas</h3><p>Actualiza las promociones o el contenido que se ve en las pantallas de tu local desde un panel web.</p></li>
-          <li data-service="nfc"><h3>Tarjetas y pulseras NFC</h3><p>Comparte la información de tu negocio al acercar una tarjeta o pulsera personalizada a un celular compatible.</p></li>
-        </ul>
-        <div class="service-display" hidden>
-          <div class="service-orbit" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <div class="service-detail" id="servicio-activo" aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
-          <div class="service-controls">
-            <button type="button" data-service-step="-1" aria-label="Servicio anterior">←</button>
-            <button type="button" data-service-step="1" aria-label="Servicio siguiente">→</button>
-          </div>
-        </div>
-      </div>
-      <div class="nfc-gallery" aria-labelledby="nfc-titulo">
-        <div class="nfc-copy">
-          <h3 id="nfc-titulo">Tarjetas y pulseras NFC personalizadas</h3>
-          <p>Acerca el celular para abrir un enlace, como la página de reseñas de tu negocio.</p>
-        </div>
-        <div class="nfc-media">
-          <figure><img src="assets/img/nfc-tarjetas.webp" alt="Tarjetas NFC de sobremesa con diseño de Espacio Caramba" loading="lazy"><figcaption>Tarjetas de sobremesa</figcaption></figure>
-          <figure><img src="assets/img/nfc-pulsera.webp" alt="Pulsera NFC negra en una muñeca" loading="lazy"><figcaption>Pulsera NFC · detalle en uso</figcaption></figure>
-          <figure><video controls playsinline muted preload="none" poster="assets/img/nfc-video-portada.webp" aria-label="Demostración de una pulsera NFC al acercar un celular"><source src="assets/nfc-demostracion.mp4" type="video/mp4"><a href="assets/nfc-demostracion.mp4">Abrir demostración en video</a></video><figcaption>Demostración · el celular abre la página de contacto</figcaption></figure>
-        </div>
-      </div>
-    </section>
 
     <section id="proyectos" class="projects wrap" aria-labelledby="proyectos-titulo">
       <div class="section-heading"><h2 id="proyectos-titulo">Proyectos destacados</h2></div>
@@ -105,6 +104,18 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <section class="nfc-gallery wrap" aria-labelledby="nfc-titulo">
+        <div class="nfc-copy">
+          <h3 id="nfc-titulo">Tarjetas y pulseras NFC personalizadas</h3>
+          <p>Acerca el celular para abrir un enlace, como la página de reseñas de tu negocio.</p>
+        </div>
+        <div class="nfc-media">
+          <figure><img src="assets/img/nfc-tarjetas.webp" alt="Tarjetas NFC de sobremesa con diseño de Espacio Caramba" loading="lazy"><figcaption>Tarjetas de sobremesa</figcaption></figure>
+          <figure><img src="assets/img/nfc-pulsera.webp" alt="Pulsera NFC negra en una muñeca" loading="lazy"><figcaption>Pulsera NFC · detalle en uso</figcaption></figure>
+          <figure><video controls playsinline muted preload="none" poster="assets/img/nfc-video-portada.webp" aria-label="Demostración de una pulsera NFC al acercar un celular"><source src="assets/nfc-demostracion.mp4" type="video/mp4"><a href="assets/nfc-demostracion.mp4">Abrir demostración en video</a></video><figcaption>Demostración · el celular abre la página de contacto</figcaption></figure>
+        </div>
     </section>
 
     <section id="contacto" class="contact" aria-labelledby="contacto-titulo">

@@ -22,6 +22,7 @@ for (const name of [...pages,...bundles]) {
   let data = readFileSync(name, "utf8");
   for (const [path] of data.matchAll(/assets\/[\w/-]+\.[a-z0-9]+/gi)) assets.add(path);
   if (pages.includes(name)) {
+    data = data.replace("style.css?v=21", "style.css?v=22");
     if (base) {
       const canonical = new URL(name === "index.html" ? "" : name, base);
       data = data.replace('content="assets/sadoc-studio.jpg"', 'content="' + new URL("assets/sadoc-studio.jpg", base) + '"')

@@ -3,32 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="El sitio reúne la información del restaurante, la carta digital y un flujo para consultar horarios. El proyecto está pausado. Caso del portafolio de Joaquín Sadoc.">
-  <meta property="og:title" content="Web y sistema de reservas para un restaurante · Joaquín Sadoc">
-  <title>Web y sistema de reservas para un restaurante · Joaquín Sadoc</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Carta y reservas · Proyecto en pausa | Sadoc Studio</title>
+  <meta name="description" content="Prototipo de web y panel para gestionar la carta y las reservas del restaurante. Conversemos sobre cómo organizar las reservas de tu local.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carta y reservas · Proyecto en pausa | Sadoc Studio">
+  <meta property="og:description" content="Prototipo de web y panel para gestionar la carta y las reservas del restaurante. Conversemos sobre cómo organizar las reservas de tu local.">
+  <meta property="og:site_name" content="Sadoc Studio">
+  <meta property="og:image" content="assets/sadoc-studio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sadoc Studio · Software a medida y automatización para pymes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="es_CL">
+  <link rel="icon" href="assets/sadoc.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="script.js?v=21"></script>
 </head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">JS</span> Joaquín Sadoc</a>
-    <nav aria-label="Principal"><a href="index.html#proyectos">Proyectos</a><a class="nav-contact" href="mailto:joakom41@gmail.com" data-whatsapp>Correo <span aria-hidden="true">↗</span></a></nav>
-  </div></header>
-  <main id="contenido" class="wrap case-page" tabindex="-1">
-    <a class="text-link" href="index.html#proyectos">← Volver a proyectos</a>
-    <p class="project-type">Web, carta digital y reservas</p>
-    <h1>Web y sistema de reservas para un restaurante</h1>
-    <p class="case-lead">El sitio reúne la información del restaurante, la carta digital y un flujo para consultar horarios. El proyecto está pausado.</p>
-    <p class="case-lead">Capturas anonimizadas de las vistas originales.</p>
-    <div class="case-gallery">
-      <figure class="case-figure"><img src="assets/img/don-portada.webp" width="1360" height="890" alt="Portada de la web" fetchpriority=high><figcaption>Vista inicial con navegación, carta y acceso a reservas.</figcaption></figure>
-      <figure class="case-figure"><img src="assets/img/don-carta.webp" width="1360" height="890" alt="Portada de la carta digital" loading=lazy><figcaption>Vista inicial de la carta, con buscador y acceso al índice.</figcaption></figure>
-      <figure class="case-figure"><img src="assets/img/don-reserva.webp" width="1360" height="950" alt="Sistema de reservas" loading=lazy><figcaption>Paso de selección de personas, fecha y horario. Captura de consulta.</figcaption></figure>
-      <figure class="case-figure mobile"><img src="assets/img/don-movil.webp" width="430" height="850" alt="Índice de la carta en celular" loading=lazy><figcaption>Vista móvil para navegar por categorías.</figcaption></figure>
+<body id="inicio" data-page="restaurante">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/sadoc.svg" alt="" width="48" height="36">Sadoc Studio</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="index.html#servicios">Soluciones</a>
+      <a href="index.html#proyectos">Casos</a>
+      <a href="index.html#metodo">Método</a>
+      <a href="index.html#presentacion">Estudio</a>
+    </nav>
+    <a class="talk" href="#contacto">Videollamada <span aria-hidden="true">↓</span></a>
+    <button class="toggle" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false" hidden><span></span><span></span></button>
+  </header>
+  <main id="contenido" class="wrap case" tabindex="-1">
+    <a class="link" href="web.html">← Desarrollo web</a>
+    <div class="case-hero">
+      <div>
+        <p class="label">Web y panel administrativo · En pausa</p>
+        <h1>Carta y <em>reservas</em></h1>
+        <p class="intro">Las reservas llegan por la web y por teléfono. Diseñé una agenda que reúne ambos canales y un panel para actualizar la carta del restaurante.</p>
+        <p class="note">Proyecto pausado. Capturas anonimizadas de distintas versiones de prueba, sin datos de clientes reales.</p>
+        <div class="case-call">
+          <a class="button primary" data-call="caso" href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Me%20gustar%C3%ADa%20coordinar%20una%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienes%3F" target="_blank" rel="noopener">
+            <img src="assets/whatsapp.svg" alt="" width="21" height="21"><b>Coordinar videollamada</b><span aria-hidden="true">↗</span>
+          </a>
+          <small class="call-help">Acuerda el horario con Joaquín por WhatsApp.</small>
+        </div>
+        <div class="actions">
+          <a class="link" href="#equipo">Ver el panel interno <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/img/don-portada.webp" width="1360" height="890" alt="Desde la portada se puede consultar la carta o reservar una mesa." fetchpriority="high">
+        <figcaption>Desde la portada se puede consultar la carta o reservar una mesa.</figcaption>
+      </figure>
     </div>
-    <section><h2>Qué problema aborda</h2><p>El restaurante necesitaba facilitar la consulta de su oferta y guiar a sus clientes hacia la carta o la reserva desde el celular.</p></section>
+
+    <section class="chapter">
+      <div class="chapter-text">
+        <p class="label">01 / 03</p>
+        <h2>La experiencia del cliente</h2>
+        <p>La carta se puede recorrer por categorías o mediante el buscador. La reserva comienza con el número de personas y la fecha para consultar horarios.</p>
+      </div>
+      <div class="stills">
+        <figure>
+          <div class="still"><img src="assets/img/don-carta.webp" width="1360" height="890" alt="Accesos al índice y a la búsqueda de platos." loading="lazy"></div>
+          <figcaption><strong>Buscador de la carta</strong> Accesos al índice y a la búsqueda de platos.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-lista.jpg" width="1365" height="677" alt="Una de las propuestas de carta organiza los productos de dos categorías en paralelo." loading="lazy"></div>
+          <figcaption><strong>Platos y precios</strong> Una de las propuestas de carta organiza los productos de dos categorías en paralelo.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/img/don-movil.webp" width="430" height="850" alt="La navegación por categorías permite ir directamente al tipo de plato que se busca." loading="lazy"></div>
+          <figcaption><strong>Índice en el celular</strong> La navegación por categorías permite ir directamente al tipo de plato que se busca.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/img/don-reserva.webp" width="1360" height="950" alt="Selección de personas, día y hora antes de ingresar datos de contacto." loading="lazy"></div>
+          <figcaption><strong>Disponibilidad de mesas</strong> Selección de personas, día y hora antes de ingresar datos de contacto.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="equipo">
+      <div class="chapter-text">
+        <p class="label">02 / 03</p>
+        <h2>El menú desde el panel</h2>
+        <p>Cuando cambia la carta, el equipo puede editar los productos en un borrador y revisar el resultado antes de publicarlo.</p>
+      </div>
+      <div class="stills">
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-editor.jpg" width="1197" height="684" alt="Búsqueda de platos y controles para ordenar, editar u ocultar categorías." loading="lazy"></div>
+          <figcaption><strong>Gestión de categorías</strong> Búsqueda de platos y controles para ordenar, editar u ocultar categorías.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-plato.jpg" width="516" height="658" alt="Nombre, precio, categoría y disponibilidad se guardan como borrador." loading="lazy"></div>
+          <figcaption><strong>Ficha de un plato</strong> Nombre, precio, categoría y disponibilidad se guardan como borrador.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-text">
+        <p class="label">03 / 03</p>
+        <h2>La agenda del restaurante</h2>
+        <p>Las solicitudes en línea y las que se registran en el local se consultan en una misma agenda, con filtros por canal y estado.</p>
+      </div>
+      <div class="stills">
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-semana.jpg" width="1197" height="840" alt="La agenda distingue los días cerrados y muestra las franjas de atención." loading="lazy"></div>
+          <figcaption><strong>Vista semanal</strong> La agenda distingue los días cerrados y muestra las franjas de atención.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-dia.jpg" width="1410" height="960" alt="Una reserva de prueba muestra el tamaño del grupo, su estado y el periodo reservado." loading="lazy"></div>
+          <figcaption><strong>Vista diaria</strong> Una reserva de prueba muestra el tamaño del grupo, su estado y el periodo reservado.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-manual.jpg" width="1197" height="501" alt="El equipo consulta disponibilidad para un grupo antes de registrar una reserva manual." loading="lazy"></div>
+          <figcaption><strong>Reserva por teléfono</strong> El equipo consulta disponibilidad para un grupo antes de registrar una reserva manual.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/restaurante-horarios.jpg" width="1440" height="1207" alt="Horario semanal, intervalo entre llegadas, duración y margen entre reservas." loading="lazy"></div>
+          <figcaption><strong>Horarios del local</strong> Horario semanal, intervalo entre llegadas, duración y margen entre reservas.</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><div><strong>Joaquín Sadoc</strong><p>Desarrollo web para negocios locales.</p></div><nav aria-label="Enlaces profesionales"><a href="mailto:joakom41@gmail.com" data-whatsapp>Correo</a><a href="https://github.com/joakom41">GitHub</a></nav></div></footer>
+  <footer id="contacto" class="wrap">
+    <div class="closing">
+      <div>
+        <p class="label">Diagnóstico por videollamada</p>
+        <h2>¿Cómo organizas hoy <em>las reservas?</em></h2>
+        <p>En la videollamada revisamos un ejemplo de cómo trabajan hoy y vemos qué conviene resolver primero. Puedes venir con una duda, sin preparar una presentación.</p>
+      </div>
+      <div class="channels">
+        <a class="button primary" data-call="contacto" href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Me%20gustar%C3%ADa%20coordinar%20una%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienes%3F" target="_blank" rel="noopener">
+          <img src="assets/whatsapp.svg" alt="" width="21" height="21"><b>Coordinar videollamada</b><span aria-hidden="true">↗</span>
+        </a>
+        <small class="call-help">Por WhatsApp con Joaquín, fundador y desarrollador.</small>
+        <a class="link" href="mailto:joakom41@gmail.com">joakom41@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="next-case" href="caso-oam.html"><span class="label">Siguiente proyecto</span>OAMBChile <span aria-hidden="true">↗</span></a>
+    <div class="studio-links" role="navigation" aria-label="Soluciones del estudio">
+      <a href="software.html">Software a medida</a>
+      <a href="automatizacion.html">Automatización de procesos</a>
+      <a href="web.html">Desarrollo web</a>
+      <a href="integraciones.html">Integraciones e IA</a>
+      <a href="nfc.html">Soluciones NFC</a>
+    </div>
+    <div class="credits">
+      <span>© Sadoc Studio · Joaquín Sadoc</span>
+      <a href="index.html#preguntas">Preguntas frecuentes</a>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+  <a class="button primary dock" hidden data-call="movil" href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Me%20gustar%C3%ADa%20coordinar%20una%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienes%3F" target="_blank" rel="noopener">
+          <img src="assets/whatsapp.svg" alt="" width="21" height="21"><b>Coordinar videollamada</b><span aria-hidden="true">↗</span>
+        </a>
 </body>
 </html>

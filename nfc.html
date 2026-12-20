@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulseras y tarjetas NFC para empresas · Sadoc Studio</title>
+  <meta name="description" content="Comparte tu ficha digital, carta o enlace de reservas con un toque. Mira el video y prueba la demo NFC.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pulseras y tarjetas NFC para empresas · Sadoc Studio">
+  <meta property="og:description" content="Comparte tu ficha digital, carta o enlace de reservas con un toque. Mira el video y prueba la demo NFC.">
+  <meta property="og:site_name" content="Sadoc Studio">
+  <meta property="og:image" content="assets/sadoc-studio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sadoc Studio · Software a medida y automatización para pymes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="es_CL">
+  <link rel="icon" href="assets/sadoc.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="nfc.css?v=11">
+  <script defer src="script.js?v=21"></script>
+  <script defer src="nfc.js?v=10"></script>
+</head>
+<body id="inicio" data-page="nfc">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/sadoc.svg" alt="" width="48" height="36">Sadoc Studio</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="index.html#servicios">Soluciones</a>
+      <a href="index.html#proyectos">Casos</a>
+      <a href="index.html#metodo">Método</a>
+      <a href="index.html#presentacion">Estudio</a>
+    </nav>
+    <a class="talk" href="#contacto">Videollamada <span aria-hidden="true">↓</span></a>
+    <button class="toggle" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false" hidden><span></span><span></span></button>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <section class="wrap block" id="nfc" aria-labelledby="nfc-title">
+      <div class="nfc-overview">
+        <div>
+          <p class="label">Del objeto al celular</p>
+          <h1 id="nfc-title">Pulseras y <em>tarjetas NFC</em></h1>
+          <p class="nfc-intro">Tus clientes pueden guardar tu contacto, abrir la carta o dejar una reseña acercando el celular.</p>
+          <a class="link" href="caso-oam.html#tarjeta">Ver la ficha de OAMBChile <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure id="en-uso">
+          <div class="nfc-clip">
+            <video controls playsinline muted preload="none" width="810" height="1440" poster="assets/img/nfc-video-estudio.webp" aria-label="Al acercar el celular a la pulsera se abre la ficha digital de OAMBChile." src="assets/nfc-pulsera-estudio.mp4"></video>
+            <button class="clip-open" type="button" hidden aria-label="Ver la pulsera en pantalla completa con sonido">
+              <span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9h4l5-4v14l-5-4H3zM16 9a4.5 4.5 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/>
+                </svg>
+                Ver con sonido
+              </span>
+            </button>
+            <button class="clip-toggle" type="button" hidden aria-label="Reproducir vista previa">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                <path class="clip-play" d="M5 2.5 15 9 5 15.5Z"/>
+                <path class="clip-pause" d="M4 3h3.5v12H4zm6.5 0H14v12h-3.5z"/>
+              </svg>
+            </button>
+            <dialog class="clip-dialog" aria-label="La pulsera en acción">
+              <button type="button" aria-label="Cerrar video" autofocus>×</button>
+            </dialog>
+          </div>
+          <figcaption><strong>La pulsera en acción</strong>Abre la ficha de OAMBChile.</figcaption>
+        </figure>
+      </div>
+      <details id="demo-nfc">
+        <summary><span>Ver las pulseras y tarjetas</span></summary>
+        <p class="nfc-help" hidden>Toca la pulsera o deslízala hacia el celular. Luego toca el aviso.</p>
+        <div class="nfc-stage" data-phase="ready" hidden>
+          <div class="scenario">
+            <div class="steps" role="group" aria-label="Usos de NFC">
+              <button type="button" data-step="-1" aria-label="Uso anterior">←</button>
+              <span class="step-count">01 / 04</span>
+              <button type="button" data-step="1" aria-label="Uso siguiente">→</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="use">
+                <h3>Comparte tu contacto</h3>
+                <p>En una reunión, tu cliente puede guardar tus datos o escribirte al instante. Pruébalo con mi tarjeta digital.</p>
+              </div>
+              <div class="use" hidden>
+                <h3>Muestra tu carta</h3>
+                <p>Una tarjeta en la mesa abre la carta del local. Cambia de categoría en el celular para comparar los platos y sus precios.</p>
+              </div>
+              <div class="use" hidden>
+                <h3>Recibe reservas</h3>
+                <p>Un cliente que vuelve a tu local puede elegir una hora para su próxima visita. Prueba la selección sin enviar una reserva.</p>
+              </div>
+              <div class="use" hidden>
+                <h3>Pide una reseña</h3>
+                <p>En la caja, el cliente puede abrir la página de opiniones. Elige una puntuación de prueba. Solo será visible aquí.</p>
+              </div>
+            </div>
+            <a class="link" href="#en-uso">Ver el video real <span aria-hidden="true">↑</span></a>
+          </div>
+          <div class="object">
+            <div class="devices" role="group" aria-label="Objeto NFC">
+              <button type="button" aria-pressed="true">Pulsera</button>
+              <button type="button" aria-pressed="false">Tarjeta</button>
+            </div>
+            <button type="button" class="model" aria-label="Acercar la pulsera al celular">
+              <span class="token">
+                <canvas width="820" height="820" aria-hidden="true"></canvas>
+                <img hidden alt="" src="assets/img/nfc-pulsera-estudio.webp" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <div class="gesture">
+              <button type="button" class="swipe-tip">Toca o desliza <span aria-hidden="true">→</span></button>
+              <span class="tap-tip" hidden>Toca el aviso <span aria-hidden="true">→</span></span>
+              <button type="button" class="retry" hidden><span aria-hidden="true">↺</span> Repetir demo</button>
+            </div>
+            <span class="nfc-status" role="status"></span>
+          </div>
+          <div class="phone" role="group" aria-label="Celular interactivo">
+            <div class="radio-wave" aria-hidden="true"></div>
+            <div class="handset">
+              <div class="glass">
+                <div class="phone-bar" aria-hidden="true">
+                  <span class="tiny-clock"></span><i></i>
+                  <svg width="47" height="12" viewBox="0 0 47 12" fill="currentColor">
+                    <path d="M0 8h2v3H0zm3.5-2h2v5h-2zM7 4h2v7H7zm3.5-2h2v9h-2z"/>
+                    <path d="M15 4q6-5 12 0m-10 2.5q4-3.5 8 0m-6 2.3q2-2 4 0" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                    <circle cx="21" cy="10" r="1"/>
+                    <rect x="30" y="2" width="15" height="8" rx="2" fill="none" stroke="currentColor"/>
+                    <rect x="31.5" y="3.5" width="11" height="5" rx="1"/><path d="M46 5h1v2h-1z"/>
+                  </svg>
+                </div>
+                <div class="lock-screen">
+                  <div class="lock-clock" aria-hidden="true">
+                    <svg width="16" height="19" viewBox="0 0 20 24" fill="currentColor"><rect x="2" y="10" width="16" height="13" rx="4"/><path d="M5 11V7a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                    <span class="lock-date"></span>
+                    <span class="lock-time"></span>
+                  </div>
+                  <button class="nfc-notice" type="button" hidden>
+                    <span class="notice-icon" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                        <path d="M7 11q4 5 0 10m5-13q6 8 0 16m5-19q8 11 0 22M22 2q10 14 0 28"/>
+                      </svg>
+                    </span>
+                    <span class="notice-copy">
+                      <span class="notice-title"><b>Etiqueta NFC</b> <small>ahora</small></span>
+                      <span class="notice-action">Abrir contacto de Joaquín Sadoc</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="phone-page" hidden>
+                  <div class="page-bar">
+                    <button type="button" aria-label="Cerrar página y repetir la demo">×</button>
+                    <span></span>
+                  </div>
+                  <div class="app contact-app" aria-label="Contacto de Joaquín Sadoc" role="group">
+                    <div class="profile-mark"><img src="assets/sadoc.svg" alt="" width="48" height="36"></div>
+                    <strong>Joaquín Sadoc</strong>
+                    <small>Desarrollo web · Chile</small>
+                    <a href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Me%20interesa%20coordinar%20una%20videollamada%20sobre%20NFC." target="_blank" rel="noopener" class="nfc-whatsapp"><img src="assets/whatsapp.svg" alt="" width="17" height="17">WhatsApp</a>
+                    <a download href="assets/joaquin-sadoc.vcf">
+                      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                      Guardar contacto
+                    </a>
+                    <a href="mailto:joakom41@gmail.com">
+                      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                      Correo
+                    </a>
+                  </div>
+                  <div class="app menu-app" hidden>
+                    <small>Carta de ejemplo</small>
+                    <strong>Cocina de mar</strong>
+                    <img src="assets/img/restaurante.webp" alt="Pescado al limón" loading="lazy">
+                    <div class="options" role="group" aria-label="Categorías">
+                      <button type="button" aria-pressed="true">Platos</button>
+                      <button type="button" aria-pressed="false">Bebidas</button>
+                    </div>
+                    <div class="prices" aria-live="polite">
+                      <p>Pesca del día <b>$9.900</b></p>
+                      <p>Ostiones <b>$8.500</b></p>
+                    </div>
+                  </div>
+                  <div class="app booking-app" hidden>
+                    <small>Reserva de ejemplo</small>
+                    <strong>Elige tu hora</strong>
+                    <p>Mañana · 2 personas</p>
+                    <div class="options" role="group" aria-label="Horarios de ejemplo">
+                      <button type="button" aria-pressed="false">12:00</button>
+                      <button type="button" aria-pressed="false">13:00</button>
+                      <button type="button" aria-pressed="false">14:00</button>
+                      <button type="button" aria-pressed="false">15:00</button>
+                    </div>
+                    <p role="status">Toca un horario.</p>
+                  </div>
+                  <div class="app review-app" hidden>
+                    <small>Reseña de ejemplo</small>
+                    <strong>¿Cómo fue tu visita?</strong>
+                    <div class="stars" role="group" aria-label="Calificación de ejemplo">
+                      <button type="button" aria-label="1 estrella" aria-pressed="false">★</button>
+                      <button type="button" aria-label="2 estrellas" aria-pressed="false">★</button>
+                      <button type="button" aria-label="3 estrellas" aria-pressed="false">★</button>
+                      <button type="button" aria-label="4 estrellas" aria-pressed="false">★</button>
+                      <button type="button" aria-label="5 estrellas" aria-pressed="false">★</button>
+                    </div>
+                    <p role="status">Toca una estrella.</p>
+                    <small>Demo sin publicación</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="evidence">
+          <figure>
+            <img src="assets/img/nfc-pulsera-estudio.webp" width="1254" height="1254" alt="Pulsera NFC negra puesta en la muñeca" loading="lazy">
+            <figcaption><strong>Contacto en la muñeca</strong>Para compartir datos en reuniones, visitas a terreno o ferias.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/nfc-tarjetas-estudio.webp" width="1254" height="1254" loading="lazy" alt="Tarjetas de sobremesa de Espacio Caramba con NFC y código QR">
+            <figcaption><strong>Tarjetas en Espacio Caramba</strong>Dos formas de llegar a las reseñas del local, por NFC o al escanear el código QR.</figcaption>
+          </figure>
+        </div>
+        <div class="nfc-links">
+          <a class="link" href="#contacto">Consultar por NFC en una videollamada <span aria-hidden="true">↓</span></a>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer id="contacto" class="wrap">
+    <div class="closing">
+      <div>
+        <p class="label">Diagnóstico por videollamada</p>
+        <h2>¿Qué quieres compartir <em>con un toque?</em></h2>
+        <p>Cuéntame qué deberían ver tus clientes al acercar el celular. En la videollamada revisamos qué formato y contenido te convienen.</p>
+      </div>
+      <div class="channels">
+        <a class="button primary" data-call="contacto" href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Me%20gustar%C3%ADa%20coordinar%20una%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienes%3F" target="_blank" rel="noopener">
+          <img src="assets/whatsapp.svg" alt="" width="21" height="21"><b>Coordinar videollamada</b><span aria-hidden="true">↗</span>
+        </a>
+        <small class="call-help">Por WhatsApp con Joaquín, fundador y desarrollador.</small>
+        <a class="link" href="mailto:joakom41@gmail.com">joakom41@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="studio-links" role="navigation" aria-label="Soluciones del estudio">
+      <a href="software.html">Software a medida</a>
+      <a href="automatizacion.html">Automatización de procesos</a>
+      <a href="web.html">Desarrollo web</a>
+      <a href="integraciones.html">Integraciones e IA</a>
+      <a href="nfc.html">Soluciones NFC</a>
+    </div>
+    <div class="credits">
+      <span>© Sadoc Studio · Joaquín Sadoc</span>
+      <a href="index.html#preguntas">Preguntas frecuentes</a>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+  <a class="button primary dock" hidden data-call="movil" href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Me%20gustar%C3%ADa%20coordinar%20una%20videollamada.%20%C2%BFQu%C3%A9%20horarios%20tienes%3F" target="_blank" rel="noopener">
+          <img src="assets/whatsapp.svg" alt="" width="21" height="21"><b>Coordinar videollamada</b><span aria-hidden="true">↗</span>
+        </a>
+</body>
+</html>

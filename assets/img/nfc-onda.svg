@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx=".24" cy=".54" r=".69">
+      <stop stop-color="#df501a"/>
+      <stop offset=".37" stop-color="#6a2612"/>
+      <stop offset=".72" stop-color="#2a1819"/>
+      <stop offset="1" stop-color="#100f17"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".1" y1="1" x2=".85" y2="0">
+      <stop stop-color="#5b1611"/>
+      <stop offset=".36" stop-color="#ff6014"/>
+      <stop offset=".55" stop-color="#ffdea0"/>
+      <stop offset=".73" stop-color="#ff8443"/>
+      <stop offset="1" stop-color="#ff6232"/>
+    </linearGradient>
+    <radialGradient id="silk" cx=".86" cy=".88" r=".75">
+      <stop stop-color="#0b0b14"/>
+      <stop offset=".51" stop-color="#1a0e16"/>
+      <stop offset=".77" stop-color="#7f1906"/>
+      <stop offset=".94" stop-color="#ff5812"/>
+      <stop offset="1" stop-color="#ffad66"/>
+    </radialGradient>
+    <linearGradient id="veil" x1=".1" y1=".15" x2=".47" y2=".5">
+      <stop stop-color="#ff7f43"/>
+      <stop offset=".18" stop-color="#db370c"/>
+      <stop offset=".6" stop-color="#521418"/>
+      <stop offset="1" stop-color="#0f0d17"/>
+    </linearGradient>
+    <path id="arc" d="M-120 635C125 673 273 352 456 341Q552 335 625 480L598 1080H-100Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h500v1000H0z"/>
+  <use href="#arc" transform="translate(-1 -10)" fill="#fc5e14" opacity=".24"/>
+  <use href="#arc" fill="url(#silk)" stroke="url(#rim)" stroke-width="4"/>
+  <path fill="url(#veil)" stroke="url(#rim)" stroke-width="2" d="M-40 478C75 470 47 689 187 737S477 594 566 445L579 1062H-40Z"/>
+  <path fill="url(#silk)" stroke="url(#rim)" stroke-width="3" d="M-42 516C57 514 34 709 179 765S474 641 560 502L575 1071H-42Z"/>
+  <use href="#arc" transform="translate(30 380)" fill="url(#veil)" stroke="url(#rim)" stroke-width="3"/>
+  <use href="#arc" transform="translate(7 435)" fill="#180e17" opacity=".6" stroke="#ff5620"/>
+</svg>

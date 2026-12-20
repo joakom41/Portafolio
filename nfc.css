@@ -1,0 +1,326 @@
+.step-count {font: .78rem/1.5 var(--mono); color: var(--mute); letter-spacing: .09em}
+.nfc-overview {display: grid; grid-template-columns: 1fr min(28%,230px); gap: 7%; align-items: center; max-width: 1000px; margin-inline: auto}
+#en-uso {min-width: 0}
+#en-uso figcaption {font-size: .875rem; color: var(--body); text-align: center; margin-top: 12px}
+#en-uso strong {display: block; color: var(--ink)}
+#demo-nfc {margin-top: 34px; border-bottom: 1px solid var(--line)}
+#demo-nfc summary {font-size: clamp(1.25rem,2vw,1.65rem)}
+.nfc-help {margin: 0 0 20px; color: var(--ink)}
+#demo-nfc[open] {padding-bottom: 24px}
+.nfc-intro {margin-block: 16px 29px; max-width: 65ch; font-size: clamp(1rem,1.25vw,1.25rem)}
+.nfc-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 1.62fr minmax(218px, .9fr);
+  align-items: center;
+  isolation: isolate;
+  gap: 8px;
+  padding: clamp(22px,2.4vw,40px) clamp(32px,4vw,70px);
+  border-radius: 24px;
+  border: 1px solid #383431;
+  background: radial-gradient(ellipse at 52% 52%,#63321c85,transparent 49%),linear-gradient(125deg,#1d1b1a,#100f0e 50%,#201d1c);
+}
+.nfc-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ffede238 .85px,transparent 1px) 50%/20px 20px;
+  mask-image: radial-gradient(ellipse 40% 64% at 54% 46%,black,transparent);
+}
+.steps,.devices,.nfc-links {display: flex; align-items: center; gap: 14px}
+.steps button {
+  width: 46px;
+  height: 46px;
+  font-size: 1.3rem;
+  border: 1px solid #706661;
+  border-radius: 50%;
+}
+.steps button:hover,.devices button[aria-pressed=false]:hover {color: var(--accent); border-color: var(--accent)}
+.step-count {color: var(--ink)}
+.use {min-height: 230px; padding: 30px 0 12px}
+.use h3 {font-size: clamp(1.65rem,2.55vw,2.85rem); line-height: 1.08; margin-bottom: 15px}
+.use p {font-size: .97rem}
+.scenario .link {margin-top: 12px}
+.object {display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; align-content: center; min-width: 0; user-select: none}
+.devices {position: relative; z-index: 1; border: 1px solid #4a4542; border-radius: 40px; background: #121110; padding: 4px; gap: 0}
+.devices button {font-size: .9rem; border-radius: 40px; min-height: 42px; padding-inline: 20px}
+.devices [aria-pressed=true] {background: var(--ink); color: var(--bg)}
+.model {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(104%,550px);
+  margin-block: -6%;
+  touch-action: pinch-zoom;
+  position: relative;
+  cursor: grab;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.model:active {cursor: grabbing}
+.token {display: grid; width: 100%; height: 100%; place-items: center; pointer-events: none; position: relative}
+.token::before {
+  content: "";
+  position: absolute;
+  inset: 83% 18% 3%;
+  background: radial-gradient(ellipse,#030201d9,transparent 68%);
+  z-index: -1;
+  opacity: calc(1 - var(--lift));
+}
+.model canvas {width: 100%; height: 100%; display: block; min-width: 0}
+.model img {width: 82%; height: auto; border-radius: 20px}
+.gesture {display: grid; place-items: center; height: 46px; position: relative; z-index: 1; text-align: center}
+.gesture > * {
+  font: 500 .85rem/1.25 Inter,sans-serif;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+}
+.gesture button {padding: 0 16px; border-radius: 40px; border: 1px solid #655046; background: #211a17}
+.gesture span[aria-hidden] {font-size: 1.3em; color: var(--accent)}
+.gesture button:hover {border-color: var(--accent)}
+.nfc-status {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden}
+.phone {
+  --reach: 0;
+  width: min(100%,254px);
+  justify-self: center;
+  aspect-ratio: 1/1.94;
+  min-height: 396px;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+  user-select: none;
+}
+.radio-wave {
+  position: absolute;
+  width: 32%;
+  aspect-ratio: 1;
+  border: 2px solid #ffad77;
+  border-radius: 50%;
+  box-shadow: 0 0 24px #ff6627, inset 0 0 24px #ff8447;
+  left: -5%;
+  top: 15%;
+  opacity: 0;
+}
+.handset {
+  position: absolute;
+  inset: 0;
+  --bezel: 15cqi;
+  border-radius: var(--bezel);
+  padding: 2.7cqi;
+  background: #060606;
+  box-shadow: 0 0 0 1px #a19689,0 0 0 3px #393532,1px 2px 0 3px #151313,4px 5px 0 2px #776e66,5px 6px 0 2px #211d1a,0 22px 38px #030202c7;
+  transform: perspective(950px) rotateY(calc(-10deg + 24deg * var(--reach))) rotateZ(calc(2deg - 5deg * var(--reach))) translateZ(calc(22px * var(--reach)));
+}
+.handset::before,.handset::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(90deg,#413937,#af9d8d 62%,#342d29);
+  width: 4px;
+  top: 26%;
+  height: 9%;
+  left: -5px;
+  border-radius: 3px;
+  box-shadow: 0 10.6cqi 0 -1px #8b7a68;
+}
+.handset::after {top: 32%; left: auto; right: -7px; height: 15%; box-shadow: none}
+.glass {position: relative; width: 100%; height: 100%; background: #141211; overflow: hidden; border-radius: calc(var(--bezel) - 2.7cqi)}
+.glass::after {content: ""; position: absolute; width: 34%; height: 3px; border-radius: 6px; bottom: 3cqi; left: 33%; background: #f9f7f2; pointer-events: none}
+.phone-bar {position: absolute; top: 2.5%; width: 100%; z-index: 1; pointer-events: none; display: grid; grid-template-columns: 1fr 33% 1fr; place-items: center; font: 620 4.5cqi/1 Inter,sans-serif}
+.phone-bar i {width: 100%; background: #000; border-radius: 24px; height: 7cqi; position: relative}
+.phone-bar i::after {content: ""; position: absolute; top: 30%; right: 9%; aspect-ratio: 1; height: 40%; border-radius: 50%; background: radial-gradient(#272937,#08080e)}
+.phone-bar svg {width: 19cqi; height: auto}
+.nfc-stage:not([data-phase=open]) .tiny-clock {visibility: hidden}
+.lock-screen {
+  position: absolute;
+  inset: 0;
+  background: #281818 url("assets/img/nfc-onda.svg") center / cover;
+  padding: 18cqi 3cqi 0;
+}
+.lock-clock {display: flex; flex-direction: column; align-items: center; color: #fff5e8}
+.lock-clock svg {width: 6cqi; height: auto; margin-bottom: 4cqi}
+.lock-date {font-size: 5.35cqi; line-height: 1.2; font-weight: 520; letter-spacing: -.028em}
+.lock-date::first-letter {text-transform: uppercase}
+.lock-time {font: 570 29cqi/1 Inter,sans-serif; letter-spacing: -.075em; text-indent: -.06em; font-variant-numeric: tabular-nums}
+.nfc-notice {
+  position: absolute;
+  top: 38%;
+  left: 3%;
+  width: 94%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 3cqi;
+  background: #fff9f1e8;
+  backdrop-filter: blur(14px);
+  border: 1px solid #fff7;
+  border-radius: 8cqi;
+  padding: 5cqi 3.2cqi;
+  color: #191413;
+  line-height: 1.25;
+  box-shadow: 0 3px 16px #17090033;
+}
+.nfc-notice:hover {background: #fffaf4}
+.nfc-notice:active {transform: scale(.97)}
+.nfc-notice:focus-visible {outline: 2px solid white; outline-offset: 1px}
+.notice-icon {display: grid; place-items: center; width: 16cqi; flex-shrink: 0; aspect-ratio: 1; border-radius: 4.3cqi; background: linear-gradient(145deg,#ff8a40,#d93300); color: white}
+.notice-icon svg {width: 10cqi; height: auto}
+.notice-copy {flex: 1; font-size: clamp(.675rem,5.1cqi,.83rem); letter-spacing: -.017em}
+.notice-title {display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.2cqi; flex-wrap: wrap}
+.notice-title b {font-weight: 660; font-size: 1.06em}
+.notice-title small {color: #5d5048}
+.phone-page {display: flex; position: absolute; inset: 0; flex-direction: column; padding: 13cqi 4.4cqi 8cqi; background: radial-gradient(ellipse at 15% 18%,#37231b,transparent 50%),#151413}
+.page-bar {position: relative; display: flex; align-items: center; justify-content: center; height: max(16cqi,31px); font: 500 max(.65rem,4.75cqi)/1 Inter,sans-serif; letter-spacing: -.02em; border-bottom: 1px solid #ffffff24}
+.page-bar button {position: absolute; left: -3cqi; width: max(16cqi,32px); height: max(16cqi,32px); font-size: 1.25rem; line-height: 1; border-radius: 12px}
+.page-bar button:focus-visible,.app :focus-visible {outline-offset: -1px}
+.app {display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 9px; font-size: .84rem; text-align: center}
+.app a {display: flex; align-items: center; justify-content: center; gap: 2.5cqi}
+.app a :is(img,svg) {width: min(7.5cqi,17px); height: auto}
+.nfc-stage:is([data-phase=notified],[data-phase=open]) .handset {transform: perspective(950px) translateZ(20px)}
+.nfc-stage[data-phase=notified] .phone-bar i::after {background: #ff8441; box-shadow: 0 0 8px #ff834d}
+.app strong {font-size: 1.25rem; letter-spacing: -.045em; line-height: 1.15}
+.app small {color: #c3bdb8; line-height: 1.4; font-size: .76rem}
+.app a,.options button { width: 100%; align-items: center; min-height: 44px; background: #3a3634; border-radius: 12px; font-weight: 560}
+.app a:first-of-type,.options button[aria-pressed=true] {background: var(--accent); color: #130e0b}
+.app a:first-of-type {margin-top: 10px}
+.app a:hover,.options button:hover {outline: 1px solid var(--accent)}
+.profile-mark {display: grid; place-items: center; background: #090909; border: 1px solid #53473f; border-radius: 24px; width: 76px; height: 76px; margin-bottom: 8px}
+.options {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; width: 100%}
+.menu-app img {width: 100%; height: 100px; border-radius: 14px; object-fit: cover; margin: 6px 0}
+.prices {width: 100%}
+.prices p {display: flex; justify-content: space-between; border-bottom: 1px solid #403e3b; padding: 5px 0}
+.app p {font-size: .79rem; color: #ddd; line-height: 1.4}
+.app [role=status] {min-height: 42px; padding-top: 6px}
+.stars {display: grid; width: 100%; grid-template-columns: repeat(5,1fr)}
+.stars button {min-height: 46px; color: #ada39c; font-size: 1.55rem}
+.stars .lit,.stars button:hover {color: var(--accent)}
+.evidence {display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin-inline: auto; gap: clamp(22px,3vw,48px); padding-top: 62px}
+.evidence figure {min-width: 0}
+.evidence img,#en-uso video {width: 100%; height: auto; border-radius: 14px}
+.nfc-clip {position: relative; aspect-ratio: 9/16; border-radius: 14px; background: #131313}
+#en-uso .nfc-clip video {height: 100%; object-fit: contain}
+.clip-open {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6%;
+  background: linear-gradient(transparent 75%, #0007);
+}
+.clip-open span,.clip-toggle,.clip-dialog button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32px;
+  background: #0d0c0be0;
+  border: 1px solid #ffffff55;
+  color: var(--ink);
+}
+.clip-open span {gap: 7px; font-size: .8rem; line-height: 1; font-weight: 550; padding: 10px 13px}
+.clip-open svg {color: var(--accent)}
+.clip-open:hover span,.clip-toggle:hover,.clip-dialog button:hover {border-color: var(--accent)}
+.clip-toggle,.clip-dialog button {position: absolute; width: 44px; height: 44px}
+.clip-toggle {top: 0; right: 0; transform: translate(15%,-15%)}
+.clip-toggle.playing .clip-play,.clip-toggle:not(.playing) .clip-pause {display: none}
+.clip-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  background: #000;
+  border: 0;
+}
+.clip-dialog::backdrop {background: #000}
+.clip-dialog button {top: max(14px,env(safe-area-inset-top)); right: max(14px,env(safe-area-inset-right)); font-size: 1.65rem; z-index: 1}
+#en-uso .clip-dialog video,#en-uso .nfc-clip video:fullscreen {width: 100%; height: 100%; border-radius: 0}
+html:has(.clip-dialog[open]) {overflow: hidden}
+.evidence strong {display: block; color: var(--ink); margin-bottom: 5px; font-size: 1.08rem; letter-spacing: -.03em}
+.nfc-links {justify-content: center; flex-wrap: wrap; margin-top: 40px}
+@media (prefers-reduced-motion: no-preference) {
+  .use:not([hidden]) {animation: enter .45s var(--curve)}
+  .nfc-stage:is([data-phase=notified],[data-phase=open]) .handset {transition: transform .52s var(--curve)}
+  .nfc-stage[data-phase=notified] .radio-wave {animation: transmit .9s ease-out}
+  .nfc-notice:not([hidden]) {animation: notify .55s var(--curve)}
+  .phone-page:not([hidden]) {animation: open-page .46s var(--curve); transform-origin: 50% 45%}
+  .swipe-tip span,.tap-tip span {animation: hint 1.7s ease-in-out 3}
+}
+@keyframes transmit {from {opacity: 1; transform: scale(.2)} to {opacity: 0; transform: scale(3.3)}}
+@keyframes notify {
+  from {opacity: 0; transform: translateY(-45%) scale(.72)}
+  68% {opacity: 1; transform: translateY(4%) scale(1.02)}
+  to {transform: none}
+}
+@keyframes open-page {
+  from {transform: scale(.9); clip-path: inset(39% 0 44% round 8cqi); opacity: .5}
+  to {transform: none; clip-path: inset(0 round 0); opacity: 1}
+}
+@keyframes hint {50% {transform: translateX(4px)}}
+@media (max-width: 1050px) {
+  .nfc-stage {grid-template-columns: 1fr 1.35fr 212px; padding: 28px}
+  .use p {font-size: .91rem}
+}
+@media (max-width: 840px) {
+  .nfc-stage {grid-template-columns: 1fr min(42%,230px); padding: 32px; gap: 18px}
+  .scenario {grid-column: 1/-1; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start}
+  .steps {grid-area: 1/2}
+  .use {min-height: 115px; padding: 0}
+  .use h3 {margin-bottom: 10px}
+  .scenario .link {display: none}
+  .evidence {gap: 18px}
+}
+@media (max-width: 590px) {
+  .nfc-stage {margin-inline: -3vw; padding: 22px 13px 26px; grid-template-columns: 1fr min(53%,200px); gap: 22px 6px}
+  .nfc-overview {grid-template-columns: 1fr; gap: 14px}
+  #nfc {padding-block: 38px}
+  #demo-nfc {margin-top: 22px}
+  .nfc-intro {margin-bottom: 12px; font-size: 1rem}
+  #nfc h1 {font-size: clamp(2rem,8vw,2.85rem); text-wrap: initial}
+  .scenario {padding: 0 8px; display: flex; flex-direction: column}
+  .steps {width: 100%; justify-content: space-between}
+  .steps button {height: 44px; width: 44px}
+  .use {min-height: 110px}
+  .use h3 {font-size: 1.4rem; text-wrap: initial}
+  .use p {font-size: .91rem; line-height: 1.5}
+  .devices {padding: 2px}
+  .devices button {padding: 0 8px; font-size: .76rem; min-height: 44px}
+  .model {width: 108%; margin-block: 1%}
+  .gesture > * {font-size: .75rem; column-gap: 5px}
+  .gesture button {padding-inline: 8px}
+  .phone {min-height: 327px}
+  .handset {--bezel: 16cqi}
+  .notice-title small {display: none}
+  .app a {font-size: .72rem}
+  .app {font-size: .73rem; gap: 6px}
+  .app strong {font-size: 1rem}
+  .app small,.app p {font-size: .69rem}
+  .app a,.options button {min-height: 40px}
+  .profile-mark {width: 54px; height: 54px; border-radius: 18px; margin-bottom: 4px}
+  .profile-mark img {width: 34px}
+  .menu-app img {height: 60px}
+  .stars button {font-size: 1.3rem}
+  .evidence {grid-template-columns: 1fr; padding-top: 36px; gap: 34px}
+  .nfc-clip {width: min(100%,180px); margin-inline: auto}
+  .nfc-links {margin-top: 20px}
+}
+@media (max-width: 375px) {
+  .devices {flex-direction: column; border-radius: 20px}
+  .devices button {width: 96px}
+  .gesture > * {font-size: .72rem; column-gap: 2px}
+  .gesture button {padding-inline: 5px}
+  .app a {font-size: .68rem}
+  .app a :is(svg,img) {display: none}
+  .lock-date {font-size: 6cqi}
+  .lock-time {font-size: 31cqi}
+  .use {min-height: 120px}
+}

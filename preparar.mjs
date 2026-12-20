@@ -8,6 +8,8 @@ const base = site ? new URL(site.endsWith("/") ? site : site + "/") : null;
 if (base && (base.protocol !== "https:" || base.search || base.hash || base.username || base.password)) {
   throw Error("SITE_URL debe ser una URL pública HTTPS sin credenciales, parámetros ni fragmentos.");
 }
+const containerId = process.env.GTM_CONTAINER_ID;
+if (containerId && !/^GTM-[A-Z0-9]{4,20}$/.test(containerId)) throw Error("GTM_CONTAINER_ID no válido.");
 const measurementId = process.env.GA_MEASUREMENT_ID;
 const verification = process.env.GOOGLE_SITE_VERIFICATION;
 if (measurementId && !/^G-[A-Z0-9]{4,20}$/.test(measurementId)) throw Error("GA_MEASUREMENT_ID no válido.");
@@ -28,7 +30,9 @@ for (const name of [...pages,...bundles]) {
     if (base && name === "index.html" && verification) {
       data = data.replace("</head>", '  <meta name="google-site-verification" content="' + verification + '">\n</head>');
     }
-    if (measurementId) {
+    if (containerId) {
+      data = data.replace("</head>", '  <meta name="studio-gtm" content="' + containerId + '">\n  <script defer src="analitica.js?v=2"></script>\n</head>');
+    } else if (measurementId) {
       data = data.replace("</head>", '  <meta name="studio-ga4" content="' + measurementId + '">\n  <script defer src="analitica.js?v=1"></script>\n</head>');
     }
     if (base && name === "index.html") {

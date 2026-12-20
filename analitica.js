@@ -1,6 +1,7 @@
 (() => {
   const id = document.querySelector('meta[name="studio-ga4"]')?.content;
-  if (!id) return;
+  const containerId = document.querySelector('meta[name="studio-gtm"]')?.content;
+  if (!id && !containerId) return;
   const storageKey = "sadoc-analytics-preference";
   let preference;
   try { preference = localStorage.getItem(storageKey); } catch {}
@@ -16,14 +17,22 @@
   try { referrer = new URL(document.referrer).origin; } catch {}
 
   function start() {
-    window["ga-disable-" + id] = false;
+    if (id) window["ga-disable-" + id] = false;
     if (started) {
       tag("consent", "update", {analytics_storage: "granted"});
-      tag("event", "page_view");
+      if (!containerId) tag("event", "page_view");
       return;
     }
     started = true;
     tag("consent", "default", {analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"});
+    if (containerId) {
+      layer.push({"gtm.start": Date.now(), event: "gtm.js"});
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(containerId);
+      document.head.append(script);
+      return;
+    }
     tag("js", new Date());
     tag("config", id, {
       page_location: cleanUrl, page_referrer: referrer,
@@ -36,9 +45,9 @@
   }
   document.addEventListener("call_intent", ({detail}) => {
     if (!allowed || !started || detail.channel !== "whatsapp") return;
-    tag("event", "whatsapp_click", {
-      cta_section: detail.placement, cta_page: detail.page, cta_topic: detail.topic
-    });
+    const parameters = {cta_section: detail.placement, cta_page: detail.page, cta_topic: detail.topic};
+    if (containerId) layer.push({event: "whatsapp_click", ...parameters});
+    else tag("event", "whatsapp_click", parameters);
   });
 
   const panel = document.createElement("dialog");
@@ -59,7 +68,7 @@
     try { localStorage.setItem(storageKey, panel.returnValue); } catch {}
     if (allowed && !previouslyAllowed) start();
     if (!allowed && previouslyAllowed && started) {
-      window["ga-disable-" + id] = true;
+      if (id) window["ga-disable-" + id] = true;
       tag("consent", "update", {analytics_storage: "denied"});
     }
   });

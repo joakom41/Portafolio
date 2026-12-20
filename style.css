@@ -855,3 +855,10 @@ html:has(.viewer[open]) {overflow: hidden}
   .flow .done svg path {stroke-dasharray:160; animation:ink-in .55s var(--curve)}
   @keyframes ink-in {from{stroke-dashoffset:160}}
 }
+
+.analytics-dialog {position:fixed;inset:auto 1rem 1rem auto;z-index:10;width:min(26rem,calc(100% - 2rem));margin:0;padding:1rem 1.25rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px #0008}
+.analytics-dialog p + p {margin-top:.4rem}
+.analytics-dialog form {display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;margin-top:.75rem}
+.analytics-dialog button {min-height:44px;padding:0 .8rem;border:1px solid var(--line);border-radius:24px}
+.analytics-dialog button:hover,.analytics-settings:hover {color:var(--accent)}
+.analytics-settings {min-height:44px;text-align:left}

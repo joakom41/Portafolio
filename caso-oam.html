@@ -125,12 +125,10 @@
   </main>
   <footer id="contacto" class="wrap">
     <div class="closing">
-      <div>
+      <div class="closing-copy">
         <p class="label">Contacto</p>
         <h2>Hablemos <em>directo.</em></h2>
-        <p>Escríbeme por correo o WhatsApp, o revisa mis repositorios en GitHub.</p>
-      </div>
-      <div class="channels">
+        <p>Cuéntame tu problema o lo que quieres crear para abrir el mensaje directo en mi WhatsApp, o escríbeme por cualquiera de estos canales.</p>
         <div class="contact-actions">
           <a class="button primary" href="mailto:joakom41@gmail.com">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
@@ -147,6 +145,23 @@
           </a>
         </div>
       </div>
+      <form class="contact-form" aria-label="Enviar consulta por WhatsApp">
+        <label>
+          Tu nombre (opcional)
+          <input type="text" name="nombre" autocomplete="name" maxlength="80" placeholder="Ej. Camila">
+        </label>
+        <label>
+          ¿Qué problema quieres resolver o qué te gustaría crear?
+          <textarea name="mensaje" rows="3" maxlength="800" required placeholder="Cuéntame brevemente tu idea, necesidad o proyecto..."></textarea>
+        </label>
+        <div class="contact-form-foot">
+          <button type="submit" class="button primary">
+            <img src="assets/whatsapp.svg" alt="" width="20" height="20"><b>Enviar por WhatsApp</b><span aria-hidden="true">↗</span>
+          </button>
+          <span class="contact-form-note">Abre WhatsApp con tu mensaje listo.</span>
+        </div>
+        <p class="contact-form-status" role="status" hidden></p>
+      </form>
     </div>
     <a class="next-case" href="caso-cartelin.html"><span class="label">Siguiente proyecto · Pantallas para locales</span>Cartelín <span aria-hidden="true">↗</span></a>
     <div class="studio-links" role="navigation" aria-label="Proyectos del portafolio">

@@ -12,7 +12,7 @@ const pages = "index nfc restaurante oam cartelin";
 const scenarios = "visita cotizar reserva promo";
 const schema = new Map(Object.entries({
   page_view_studio: {},
-  contact_click: {placement:"portada demo casos contacto movil caso", channel:"agenda whatsapp", topic:pages+" "+scenarios},
+  contact_click: {placement:"portada demo casos contacto movil caso formulario", channel:"agenda whatsapp", topic:pages+" "+scenarios},
   project_click: {project:"#cartelin #oam #demo-cartelin caso-cartelin.html caso-oam.html caso-restaurante.html nfc.html oambchileltda.cl github.com"},
   demo_interaction: {scenario:scenarios, mode:"auto manual", exception:"true false"},
   demo_result: {scenario:scenarios, result:"complete review"}

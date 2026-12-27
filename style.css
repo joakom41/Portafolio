@@ -263,9 +263,18 @@ legend {color: var(--body); font-size: .875rem; margin: 0 auto 12px}
 .about-highlights strong {display: block; color: var(--ink); font-weight: 560; font-size: 1rem; margin-bottom: 6px}
 .about-highlights p {margin-top: 0; font-size: .9rem; line-height: 1.5}
 
-.closing {display: grid; align-items: center; grid-template-columns: 1.15fr auto; gap: clamp(28px,5vw,72px)}
-.channels {display: flex; flex-direction: column; align-items: flex-end; gap: 12px}
+.closing {display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px,5vw,72px)}
+.closing-copy .contact-actions {margin-top: 28px}
 .contact-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 12px}
+.contact-form {display: flex; flex-direction: column; gap: 16px; background: #131211; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px,2.6vw,30px)}
+.contact-form label {display: flex; flex-direction: column; gap: 7px; font-size: .88rem; color: var(--body); font-weight: 500}
+.contact-form input,.contact-form textarea {width: 100%; border: 1px solid #353331; border-radius: 12px; background: #0c0c0b; color: var(--ink); font: 1rem/1.5 Inter, Arial, sans-serif; padding: 12px 14px; transition: border-color .2s var(--curve)}
+.contact-form textarea {resize: vertical; min-height: 112px}
+.contact-form input::placeholder,.contact-form textarea::placeholder {color: #777572}
+.contact-form input:focus,.contact-form textarea:focus {outline: none; border-color: var(--accent)}
+.contact-form-foot {display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 2px}
+.contact-form-note {font-size: .82rem; color: var(--mute); line-height: 1.4}
+.contact-form-status {font-size: .85rem; color: #9be5bf; margin: 0}
 .studio-links {border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 32px; padding-block: 18px}
 .studio-links a {font-size: .91rem; padding-block: 12px}
 .studio-links a:hover {color: var(--accent)}
@@ -439,7 +448,7 @@ html:has(.viewer[open]) {overflow: hidden}
   .showcase figure {aspect-ratio: 1.17}
   .showcase figure img {height: 76cqw}
   .showcase figure img[src*="cartelin-"] {height: auto; width: 100%; max-height: 100%}
-  .services,.about {grid-template-columns: 1fr}
+  .services,.about,.closing {grid-template-columns: 1fr}
   .services {gap: 32px}
   .services article {position: relative; padding-left: 60px}
   .services svg {position: absolute; top: 0; left: 0; width: 34px}
@@ -471,7 +480,7 @@ html:has(.viewer[open]) {overflow: hidden}
   .proof strong {font-size: 1rem}
   .proof svg {width: 24px}
   .tech-grid,.more-work,.arch-grid,.about-highlights,.closing {grid-template-columns: minmax(0,1fr)}
-  .channels {align-items: flex-start}
+  .contact-form-foot .button {width: 100%}
   .services article {padding-left: 48px}
   .showcase .slide-bar {margin-top: 12px}
   .showcase figure img[src$="oam-cotizar.jpg"] {scale: 1.1}

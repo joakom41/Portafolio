@@ -69,6 +69,36 @@ for (const link of document.querySelectorAll("[data-call]")) {
 const nfcWhatsApp = document.querySelector(".nfc-whatsapp");
 if (nfcWhatsApp) nfcWhatsApp.href = whatsapp("nfc");
 
+// Formulario directo a WhatsApp sin intermediarios ni envío a servidores.
+for (const form of document.querySelectorAll(".contact-form")) {
+  const status = form.querySelector(".contact-form-status");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const nameField = form.querySelector('[name="nombre"]');
+    const ideaField = form.querySelector('[name="mensaje"]');
+    const name = nameField ? nameField.value.trim() : "";
+    const idea = ideaField ? ideaField.value.trim() : "";
+    if (!idea) {
+      ideaField?.focus();
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Escribe brevemente tu idea o problema antes de enviar.";
+      }
+      return;
+    }
+    const greeting = name ? `Hola, Joaquín. Soy ${name}.` : "Hola, Joaquín.";
+    const text = `${greeting}\n\n${idea}`;
+    const url = "https://wa.me/56937623670?text=" + encodeURIComponent(text);
+    measure("contact_click", {page: pageName, placement: "formulario", channel: "whatsapp", topic: pageName});
+    const popup = window.open(url, "_blank", "noopener");
+    if (!popup) location.href = url;
+    if (status) {
+      status.hidden = false;
+      status.textContent = "Abriendo WhatsApp con tu mensaje listo para enviar.";
+    }
+  });
+}
+
 // Copiar email con 1 clic y confirmación visual accesible.
 const checkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 for (const button of document.querySelectorAll("[data-copy]")) {

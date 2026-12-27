@@ -65,6 +65,7 @@ nav a:hover,.credits a:hover,.link:hover {color: var(--accent)}
 .button {min-height: 54px; padding: 0 25px; font-size: .96rem}
 .button b {font-weight: inherit}
 .button svg,.talk svg {width: 19px; height: 19px; flex-shrink: 0}
+.secondary img[src$="whatsapp.svg"] {filter: invert(1)}
 .primary {color: #100f0d; background: var(--accent); border-color: transparent; font-weight: 620}
 .primary span {margin-left: 4px}
 .primary:hover {background: #ff8954}
@@ -479,6 +480,8 @@ html:has(.viewer[open]) {overflow: hidden}
   .studio-links a {font-size: .85rem}
 }
 @media (max-width: 590px) {
+  .change {grid-template-columns: 1fr; gap: 4px}
+  .change dd + dt {margin-top: 12px}
   .stills {grid-template-columns: 1fr}
   .tools {gap: 5px; padding-inline: 5px}
   .viewer .tools button {font-size: .82rem; padding: 0 10px; min-width: 40px}

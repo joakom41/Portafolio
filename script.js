@@ -25,26 +25,16 @@ document.querySelector(".bar").addEventListener("focusout", event => {
   if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
 });
 
-// Activar solo con la URL HTTPS verificada de la agenda de Joaquín.
-const agendaURL = "";
 const topics = {
   index: "",
-  visita: "Me interesa automatizar la agenda de visitas. ",
-  cotizar: "Me interesa organizar las solicitudes de cotización. ",
-  reserva: "Quiero gestionar las reservas de mi local. ",
-  promo: "Quiero programar las promociones de mi negocio. ",
-  software: "Me interesa un sistema a medida. ",
-  automatizacion: "Quiero automatizar una tarea de mi empresa. ",
-  web: "Me interesa una web para recibir consultas. ",
-  integraciones: "Quiero evaluar una integración para mi negocio. ",
-  oam: "Vi cómo OAMBChile recibe cotizaciones. ",
-  caramba: "Me interesó la programación de avisos de Caramba. ",
-  restaurante: "Vi el proyecto de carta y reservas. ",
-  nfc: "Me interesan las pulseras y tarjetas NFC. ",
+  oam: "Vi el proyecto OAMBChile en tu portafolio. ",
+  cartelin: "Vi tu proyecto Cartelín en tu portafolio. ",
+  restaurante: "Vi el prototipo de carta y reservas en tu portafolio. ",
+  nfc: "Vi tu proyecto de pulseras y tarjetas NFC en tu portafolio. ",
 };
 const pageName = document.body.dataset.page;
 
-// Solo categorías de interacción. Nunca se incluyen mensajes, contactos ni URL.
+// Solo categorías de interacción agregadas. Nunca se incluyen mensajes ni datos personales.
 function measure(event, fields = {}) {
   const entry = {event, page: pageName, ...fields};
   (window.dataLayer ||= []).push(entry);
@@ -53,70 +43,60 @@ function measure(event, fields = {}) {
   }
 }
 measure("page_view_studio");
-document.addEventListener("call_intent", event => measure("contact_click", event.detail));
+
 document.addEventListener("click", event => {
   const link = event.target.closest("a");
   if (!link) return;
   const file = link.pathname.split("/").pop();
-  if (link.getAttribute("href")?.startsWith("#") && !["#caramba","#oam","#demo-caramba"].includes(link.hash)) return;
-  if (["#caramba", "#oam", "#demo-caramba"].includes(link.hash) || file.startsWith("caso-") || link.hostname === "oambchileltda.cl") {
-    measure("project_click", {project: ["#caramba", "#oam", "#demo-caramba"].includes(link.hash) ? link.hash : file || "oam_live"});
-  } else if (["web.html", "integraciones.html", "software.html", "automatizacion.html", "nfc.html"].includes(file)) {
-    measure("service_click", {service: file});
+  if (link.getAttribute("href")?.startsWith("#") && !["#cartelin","#oam","#demo-cartelin"].includes(link.hash)) return;
+  if (["#cartelin", "#oam", "#demo-cartelin"].includes(link.hash) || file.startsWith("caso-") || file === "nfc.html" || link.hostname === "oambchileltda.cl" || link.hostname === "github.com") {
+    measure("project_click", {project: ["#cartelin", "#oam", "#demo-cartelin"].includes(link.hash) ? link.hash : file || link.hostname});
   }
 });
-for (const summary of document.querySelectorAll(".directory summary")) {
-  summary.addEventListener("click", () => {
-    if (!summary.parentElement.open) measure("service_open", {service: summary.parentElement.querySelector("a").getAttribute("href")});
-  });
-}
-const agenda = agendaURL.startsWith("https://") ? agendaURL : "";
+
 function whatsapp(topic) {
-  const message = "Hola, Joaquín. " + topics[topic] +
-    "Me gustaría coordinar una videollamada con Sadoc Studio para revisar mi caso. ¿Qué horarios tienes?";
+  const message = "Hola, Joaquín. " + (topics[topic] || "") + "Vi tu portafolio y me gustaría conversar contigo.";
   return "https://wa.me/56937623670?text=" + encodeURIComponent(message);
 }
 
-function configureCall(link, topic) {
-  link.dataset.topic = topic;
-  link.href = agenda || whatsapp(topic);
-  if (!agenda || link.classList.contains("dock")) return;
-  link.querySelector("img").hidden = true;
-  link.querySelector("b").textContent = "Agendar videollamada";
-  link.parentElement.querySelector(".call-help").textContent = "Elige un horario para conversar conmigo.";
+for (const link of document.querySelectorAll("[data-call]")) {
+  const topic = link.dataset.topic || pageName;
+  link.href = whatsapp(topic);
+  link.addEventListener("click", () => {
+    measure("contact_click", {page: pageName, placement: link.dataset.call, channel: "whatsapp", topic});
+  });
 }
 const nfcWhatsApp = document.querySelector(".nfc-whatsapp");
 if (nfcWhatsApp) nfcWhatsApp.href = whatsapp("nfc");
-const closingCall = document.querySelector('[data-call="contacto"]');
-const alternative = document.createElement("a");
-if (agenda) {
-  alternative.className = "link";
-  alternative.textContent = "Prefiero WhatsApp ↗";
-  alternative.href = whatsapp(pageName);
-  alternative.target = "_blank";
-  alternative.rel = "noopener";
-  closingCall.parentElement.querySelector(".link").before(alternative);
-}
 
-for (const link of document.querySelectorAll("[data-call]")) {
-  configureCall(link, link.dataset.topic || pageName);
-  link.addEventListener("click", () => {
-    // Intención local. No incluye datos del visitante ni el contenido del mensaje.
-    document.dispatchEvent(new CustomEvent("call_intent", {detail: {
-      page: pageName,
-      placement: link.dataset.call,
-      channel: agenda ? "agenda" : "whatsapp",
-      topic: link.dataset.topic
-    }}));
+// Copiar email con 1 clic y confirmación visual accesible.
+const checkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+for (const button of document.querySelectorAll("[data-copy]")) {
+  const original = button.innerHTML;
+  let timer;
+  button.addEventListener("click", async () => {
+    const value = button.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const input = document.createElement("textarea");
+      input.value = value;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.append(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+    clearTimeout(timer);
+    button.classList.add("copied");
+    button.innerHTML = checkIcon + '<span class="copy-tip" role="status">Copiado</span>';
+    timer = setTimeout(() => {
+      button.classList.remove("copied");
+      button.innerHTML = original;
+    }, 2200);
   });
 }
-document.querySelectorAll('a[href="#contacto"]').forEach(link => {
-  link.addEventListener("click", () => {
-    const topic = link.closest("#nfc") ? "nfc" : pageName;
-    configureCall(closingCall, topic);
-    if (agenda) alternative.href = whatsapp(topic);
-  });
-});
 
 const header = document.querySelector(".bar");
 header.classList.add("sticky");
@@ -152,9 +132,9 @@ function setupDemo(demo) {
   const status = demo.querySelector('[role="status"]');
   const clock = demo.querySelector(".simulation button");
   const slides = [
-    ["Menú del día", "Pesca del día", "Con limón y hierbas"],
-    ["Café de la casa", "Cortado", "Espresso con leche caliente"],
-    ["Promoción", "2 × 1", "En jugos naturales de 16 a 18 h"],
+    ["Almuerzo · 12:30–16:00", "Bowl Gohan", "Con limonada menta jengibre"],
+    ["Terraza · 16:00–19:30", "Café & Pastelería", "Tarde de terraza interior"],
+    ["Happy Hour · 19:30–23:00", "2 × 1", "Coctelería de autor en salón y terraza"],
   ];
   let active = true;
   function show(index, ended = false) {
@@ -163,9 +143,9 @@ function setupDemo(demo) {
     poster.dataset.slide = index;
     slides[index].forEach((text, i) => poster.children[i].textContent = text);
     demo.classList.toggle("expired", ended);
-    status.textContent = ended ? "18:00 · El aviso terminó a la hora programada. Vuelve el menú." :
-      active ? "17:59 · 2×1 activo" : slides[index].slice(0, 2).join(" · ");
-    clock.textContent = active ? "Simular las 18:00" : "Reiniciar el 2×1";
+    status.textContent = ended ? "23:00 · La campaña venció según horario. Vuelve el menú base." :
+      active ? "22:59 · Happy Hour activo" : slides[index].slice(0, 2).join(" · ");
+    clock.textContent = active ? "Simular fin de horario" : "Volver a Happy Hour";
     if (!reduced.matches && !demo.hidden) {
       poster.getAnimations().forEach(animation => animation.cancel());
       poster.animate([
@@ -218,7 +198,6 @@ function makeThumbnail(title, source, onClick) {
   return button;
 }
 
-// Las dos capturas comparten el mismo espacio mientras una pasa detrás de la otra.
 function changeCapture(images, from, to, direction) {
   if (from === to) return;
   const outgoing = images[from];
@@ -247,7 +226,6 @@ function changeCapture(images, from, to, direction) {
   ], {duration: 490, easing: "cubic-bezier(.22,.72,.26,1)"});
 }
 
-// Las capturas cambian solo por decisión del visitante. La demo tiene su propio enlace.
 const showcases = new Map();
 for (const group of document.querySelectorAll(".showcase")) {
   const figure = group.querySelector("figure");
@@ -293,15 +271,11 @@ for (const group of document.querySelectorAll(".showcase")) {
     if (show) resetDemo();
     demo.hidden = !show;
     figure.hidden = bar.hidden = note.hidden = show;
-    configureCall(document.querySelector('[data-call="casos"]'), show ? "caramba" : pageName);
-    document.querySelector(".invite h3").innerHTML = show ?
-      "¿Qué te gustaría <em>programar?</em>" :
-      "¿Te pasa algo parecido <em>en tu negocio?</em>";
     if (!show) select(0);
   }
   if (demo) {
     document.querySelectorAll(".demo-link").forEach(link => link.hidden = false);
-    demo.insertAdjacentHTML("beforeend", '<a class="link" href="#caramba">Volver al caso y las capturas ↑</a>');
+    demo.insertAdjacentHTML("beforeend", '<a class="link" href="#cartelin">Volver a las capturas ↑</a>');
   }
   showcases.set(group, {select, setDemo});
   select(0);
@@ -320,9 +294,9 @@ function showProject(hash) {
     const details = document.getElementById(hash.slice(1));
     if (details) details.open = true;
   }
-  const caramba = showcases.get(document.getElementById("demo-caramba"));
-  if (hash === "#demo-caramba" || hash === "#caramba") {
-    caramba?.setDemo(hash === "#demo-caramba");
+  const cartelin = showcases.get(document.getElementById("demo-cartelin"));
+  if (hash === "#demo-cartelin" || hash === "#cartelin") {
+    cartelin?.setDemo(hash === "#demo-cartelin");
   }
 }
 showProject(location.hash);
@@ -330,12 +304,11 @@ window.addEventListener("hashchange", () => showProject(location.hash));
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    // Abre el contenido antes del salto, incluso si el fragmento no ha cambiado.
     showProject(link.hash);
   });
 });
 
-// Galería compartida por la portada, los casos y las fotos de productos.
+// Galería lightbox compartida por portada y casos.
 if (typeof HTMLDialogElement !== "undefined") {
   const viewer = document.createElement("dialog");
   viewer.className = "viewer";
@@ -384,7 +357,6 @@ if (typeof HTMLDialogElement !== "undefined") {
   next.addEventListener("click", () => display(index + 1));
   zoom.addEventListener("click", () => setZoom(!viewport.classList.contains("zoomed")));
   close.addEventListener("click", () => viewer.close());
-
   viewer.addEventListener("click", event => {
     if (event.target === viewer) viewer.close();
   });
@@ -398,7 +370,7 @@ if (typeof HTMLDialogElement !== "undefined") {
   });
   onSwipe(viewport, delta => display(index + delta));
 
-  document.querySelectorAll(".showcase figure, .gallery figure, .case figure, .evidence figure:has(img)").forEach(figure => {
+  document.querySelectorAll(".showcase figure, .case figure, .evidence figure:has(img)").forEach(figure => {
     const expand = document.createElement("button");
     expand.type = "button";
     expand.className = "expand";
@@ -407,7 +379,7 @@ if (typeof HTMLDialogElement !== "undefined") {
     const caption = figure.querySelector("figcaption");
     expand.setAttribute("aria-label", caption ? "Ampliar imagen. " + caption.textContent : "Ampliar captura");
     figure.append(expand);
-    const group = figure.closest(".showcase, .case, .evidence, .gallery");
+    const group = figure.closest(".showcase, .case, .evidence");
     const featured = group.closest(".featured");
     function open() {
       images = [...group.querySelectorAll("figure img")];
@@ -421,10 +393,9 @@ if (typeof HTMLDialogElement !== "undefined") {
       caseLink.hidden = !featured;
       if (featured) {
         caseLink.href = featured.querySelector(".case-link").href;
-        caseLink.textContent = "Conocer " + featured.querySelector("h3").textContent + " ↗";
+        caseLink.textContent = "Ver " + featured.querySelector("h3").textContent + " ↗";
       }
       viewer.showModal();
-
       display(Math.max(0, images.indexOf(figure.querySelector("img:not([hidden],[inert])"))));
     }
     const tour = (featured || figure.closest(".case-hero"))?.querySelector(".tour");
@@ -458,17 +429,13 @@ if ("IntersectionObserver" in window && !reduced.matches) {
   document.querySelectorAll(".services article, .case figure").forEach(item => reveal.observe(item));
 }
 
-// Proyecta las órbitas y las partículas del fondo desde coordenadas 3D.
+// Órbitas 3D en Canvas 2D para el hero.
 function renderOrbits(scene) {
   const canvas = scene.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const pause = document.querySelector(".motion");
-  let paused = false;
-  let visible = true;
-  let frame = 0;
-  let previous = 0;
-  let time = 0;
+  let paused = false, visible = true, frame = 0, previous = 0, time = 0;
   let x = 0, y = 0, targetX = 0, targetY = 0;
   const stars = Array.from({length: 215}, () => ({
     a: Math.random() * Math.PI * 2,
@@ -484,21 +451,18 @@ function renderOrbits(scene) {
     return [(u * Math.cos(roll) - h * Math.sin(roll)) * scale,
       (u * Math.sin(roll) + h * Math.cos(roll)) * scale, scale];
   }
-
   function dot([u,v,scale], r, color) {
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.arc(u, v, scale * r, 0, Math.PI * 2);
     ctx.fill();
   }
-
   function draw() {
     ctx.clearRect(-500,-500,1000,1000);
     for (const star of stars) {
       const angle = star.a + time * .043 + x * .14;
       const radius = star.r * Math.cos(star.b);
-      const p = project(radius * Math.cos(angle), star.r * Math.sin(star.b),
-        radius * Math.sin(angle), y * .16, -.3);
+      const p = project(radius * Math.cos(angle), star.r * Math.sin(star.b), radius * Math.sin(angle), y * .16, -.3);
       dot(p, star.size, star.size > 1.45 ? "#ff783fa8" : "#efe9df7a");
     }
     for (let i = 0; i < 3; i++) {
@@ -523,7 +487,6 @@ function renderOrbits(scene) {
       }
     }
   }
-
   function tick(now) {
     const dt = Math.min(.05, (now - previous) / 1000);
     if (dt >= 1 / 45) {
@@ -584,180 +547,14 @@ function renderOrbits(scene) {
   sync();
 }
 const machine = document.querySelector(".machine");
-if (machine) renderOrbits(machine.querySelector(".key-art"));
-
-// Simulaciones locales. Cada excepción cambia la decisión y el resultado.
-const flow = document.querySelector(".flow");
-if (flow) {
-  const scenarios = [
-    {
-      sender: "Camila · Visita", message: "¿Pueden venir el martes a las 10:30 a cotizar unas ventanas?",
-      exception: "Horario ocupado", topic: "visita",
-      manual: ["Buscas el mensaje", "Copias los datos", "Revisas la agenda", "Escribes una respuesta"],
-      auto: ["Solicitud recibida", "Cliente registrado", "Horario disponible", "Visita agendada"],
-      fallback: ["Horario ocupado", "Alternativa preparada"],
-      result: ["Martes · 10:30", "Proponer el martes a las 11:30"]
-    },
-    {
-      sender: "Felipe · Cotización", message: "Quiero cotizar una terraza de 5 × 3 m en Tomé.",
-      exception: "Faltan las medidas", alternate: "Quiero cotizar una terraza en Tomé.", topic: "cotizar",
-      manual: ["Abres el correo", "Anotas la comuna", "Compruebas las medidas", "Reenvías la consulta"],
-      auto: ["Consulta recibida", "Ficha creada en Tomé", "Medidas verificadas", "Asignada a ventas"],
-      fallback: ["Ficha incompleta", "Pregunta preparada"],
-      result: ["Terraza · 15 m² · Por cotizar", "¿Cuánto mide la terraza?"]
-    },
-    {
-      sender: "Paula · Restaurante", message: "¿Tienen mesa para cuatro el viernes a las 21:00?",
-      exception: "Salón completo", topic: "reserva",
-      manual: ["Lees el chat", "Anotas el grupo", "Cuentas las mesas", "Confirmas la reserva"],
-      auto: ["Solicitud recibida", "Grupo de 4 personas", "Mesa 6 disponible", "Reserva registrada"],
-      fallback: ["Sin mesas libres", "Alternativa preparada"],
-      result: ["Mesa 6 · Viernes · 21:00", "Ofrecer mesa a las 22:00"]
-    },
-    {
-      sender: "Diego · Local centro", message: "Mostremos el 2×1 en jugos de 16:00 a 18:00.",
-      exception: "Ya son las 18:00", topic: "promo",
-      manual: ["Buscas el anuncio", "Seleccionas la TV", "Publicas la oferta", "Recuerdas retirarla"],
-      auto: ["Aviso recibido", "Pantalla seleccionada", "Promoción vigente", "2×1 en pantalla"],
-      fallback: ["Promoción finalizada", "Menú restaurado"],
-      result: ["TV Centro · 2×1 hasta las 18:00", "TV Centro · Menú del día"]
-    }
-  ];
-  const picker = flow.querySelector("select");
-  const decisions = {
-    visita: "M3 5h18v16H3zM7 3v5M17 3v5M3 10h18M8 15l3 3 5-5",
-    cotizar: "M3 16 16 3l5 5L8 21zM7 12l3 3m0-6 2 2m1-5 3 3",
-    reserva: "M3 8h18v4H3zM5 12v8m14-8v8M7 4v4m10-4v4",
-    promo: "M2 4h20v14H2zM8 21h8M12 18v3M10 8l5 3-5 3z"
-  };
-  const examples = document.querySelector(".examples");
-  const buttons = examples.querySelectorAll("button");
-  examples.hidden = false;
-  buttons.forEach((button, index) => button.addEventListener("click", () => {
-    picker.selectedIndex = index;
-    picker.dispatchEvent(new Event("change"));
-  }));
-  const exception = flow.querySelector("input");
-  const [manual, automate] = flow.querySelectorAll(".flow-switch button");
-  const steps = [...flow.querySelectorAll("li")];
-  const status = flow.querySelector("[role=status]");
-  const contact = document.querySelector('[data-call="demo"]');
-  let timer;
-  function run(active, fromHero = false, initial = false) {
-    clearTimeout(timer);
-    const example = scenarios[picker.selectedIndex];
-    const blocked = exception.checked;
-    buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === picker.selectedIndex)));
-    if (!initial) measure("demo_interaction", {scenario:example.topic, mode:active ? "auto" : "manual", exception:blocked});
-    delete status.dataset.state;
-    steps[2].querySelector("path").setAttribute("d", decisions[example.topic]);
-    const outputs = blocked ? [...example.auto.slice(0,2), ...example.fallback] : example.auto;
-    flow.querySelector(".flow-from").textContent = example.sender;
-    flow.querySelector(".flow-message").textContent = "“" + (blocked && example.alternate || example.message) + "”";
-    flow.querySelector(".exception span").textContent = example.exception;
-    configureCall(contact, example.topic);
-    manual.setAttribute("aria-pressed", String(!active));
-    automate.setAttribute("aria-pressed", String(active));
-    flow.classList.toggle("automatic", active);
-    steps.forEach((step,i) => {
-      step.classList.remove("done", "needs-review");
-      step.querySelector("span").textContent = active ? "Pendiente" : example.manual[i];
-    });
-    status.textContent = active ? "Procesando…" : "4 pasos manuales · Prueba Automatizar";
-    if (!active) return;
-    function advance(i) {
-      steps[i].classList.add("done");
-      steps[i].querySelector("span").textContent = outputs[i];
-      if (i === steps.length - 1) {
-        const review = blocked && example.topic !== "promo";
-        if (review) steps[3].classList.add("needs-review");
-        status.dataset.state = review ? "review" : "complete";
-        status.textContent = (review ? "Revisar · " : "✓ ") + example.result[Number(blocked)];
-        measure("demo_result", {scenario:example.topic, result:status.dataset.state});
-      } else if (reduced.matches) advance(i+1);
-      else timer = setTimeout(() => advance(i+1), 510);
-    }
-    if (fromHero && !reduced.matches) timer = setTimeout(() => advance(0), 650);
-    else advance(0);
-  }
-  flow.querySelectorAll("[hidden]").forEach(el => el.hidden = false);
-  run(false, false, true);
-  manual.addEventListener("click", () => run(false));
-  automate.addEventListener("click", () => run(true));
-  picker.addEventListener("change", () => {
-    exception.checked = false;
-    run(true);
-  });
-  exception.addEventListener("change", () => run(true));
+if (machine) {
+  renderOrbits(machine.querySelector(".key-art"));
   machine.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || reduced.matches) return;
     if (!reduced.matches) {
       const key = machine.querySelector("img");
-      key.animate([{scale: "1"}, {scale: ".91",translate:"0 6%"}, {scale:"1"}], {duration:320});
-      machine.querySelector("canvas").animate([{filter:"none"}, {filter:"brightness(3)",scale:"1.12"}, {filter:"none"}], {duration:480});
+      key.animate([{scale: "1"}, {scale: ".91", translate: "0 6%"}, {scale: "1"}], {duration: 320});
+      machine.querySelector("canvas").animate([{filter: "none"}, {filter: "brightness(2.5)", scale: "1.1"}, {filter: "none"}], {duration: 420});
     }
-    run(true, true);
   });
-}
-
-// El acceso se reserva para pausas con espacio libre. Nunca se mueve el texto al mostrarlo.
-const dock = document.querySelector(".dock");
-if (dock) {
-  const mobile = matchMedia("(max-width: 720px)");
-  const intro = document.querySelector(".hero, .offering, .case-hero, .nfc-overview");
-  const blockers = document.querySelectorAll("main [data-call], footer, .demo, .experiment, #demo-nfc, .flow, .showcase, .sample, .gallery, .case figure");
-  const reading = document.querySelectorAll("main :is(h1,h2,h3,p,a,li,dd,dt,summary,button,svg,img,video,figcaption)");
-  let timer;
-  function updateDock() {
-    if (document.activeElement === dock) return;
-    dock.hidden = true;
-    if (!mobile.matches || !intro || intro.getBoundingClientRect().bottom > 0) return;
-    const overlaps = (el, top) => {
-      const rect = el.getBoundingClientRect();
-      return rect.height && rect.top < innerHeight && rect.bottom > top;
-    };
-    for (const el of blockers) if (overlaps(el, 0)) return;
-    for (const el of reading) {
-      if (overlaps(el, innerHeight - 78)) {
-        header.classList.add("contact-ready");
-        return;
-      }
-    }
-    dock.hidden = false;
-  }
-  function scheduleDock() {
-    clearTimeout(timer);
-    header.classList.remove("contact-ready");
-    if (document.activeElement !== dock) dock.hidden = true;
-    if (mobile.matches) timer = setTimeout(updateDock, 320);
-  }
-  window.addEventListener("scroll", scheduleDock, {passive:true});
-  window.addEventListener("resize", scheduleDock);
-  document.addEventListener("toggle", scheduleDock, true);
-  dock.addEventListener("blur", scheduleDock);
-  scheduleDock();
-}
-
-// Las simulaciones usan ejemplos locales y nunca envían datos.
-const experiment = document.querySelector(".experiment");
-if (experiment) {
-  const choices = experiment.querySelector("[role=group]");
-  const results = experiment.querySelectorAll(".result");
-  choices.hidden = false;
-  choices.querySelectorAll("button").forEach((button, index, buttons) => {
-    button.addEventListener("click", () => {
-      buttons.forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
-      results.forEach((item, i) => item.hidden = i !== index);
-    });
-  });
-}
-
-const timeline = document.querySelector(".timeline");
-if (timeline && "IntersectionObserver" in window && !reduced.matches) {
-  const progress = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    timeline.classList.add("in-view");
-    progress.disconnect();
-  }, {threshold: 0.18});
-  progress.observe(timeline);
 }

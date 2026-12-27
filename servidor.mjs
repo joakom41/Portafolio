@@ -8,14 +8,12 @@ const root = new URL("./dist/",import.meta.url);
 const counters = process.env.METRICS_FILE || new URL("./metricas.json",import.meta.url);
 const enabled = process.env.METRICS === "1";
 const totals = enabled && existsSync(counters) ? JSON.parse(readFileSync(counters,"utf8")) : {};
-const pages = "index software automatizacion web integraciones nfc restaurante oam caramba";
-const services = "web.html automatizacion.html software.html integraciones.html nfc.html";
+const pages = "index nfc restaurante oam cartelin";
 const scenarios = "visita cotizar reserva promo";
 const schema = new Map(Object.entries({
   page_view_studio: {},
-  contact_click: {placement:"portada demo casos contacto movil caso servicio", channel:"agenda whatsapp", topic:pages+" "+scenarios},
-  service_open: {service:services}, service_click: {service:services},
-  project_click: {project:"#caramba #oam #demo-caramba caso-oam.html caso-restaurante.html caso-caramba.html oam_live"},
+  contact_click: {placement:"portada demo casos contacto movil caso", channel:"agenda whatsapp", topic:pages+" "+scenarios},
+  project_click: {project:"#cartelin #oam #demo-cartelin caso-cartelin.html caso-oam.html caso-restaurante.html nfc.html oambchileltda.cl github.com"},
   demo_interaction: {scenario:scenarios, mode:"auto manual", exception:"true false"},
   demo_result: {scenario:scenarios, result:"complete review"}
 }));

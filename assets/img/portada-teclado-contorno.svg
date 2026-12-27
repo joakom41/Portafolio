@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 960 540">
-  <filter id="soft-edge">
-    <feGaussianBlur stdDeviation=".75"/>
-  </filter>
-  <g fill="white" filter="url(#soft-edge)">
-    <path d="M 738,43 Q 749,26 766,37 L 968,182 V 548 H 899 L 571,326 Q 554,316 556,306 Q 557,301 562,293 Z"/>
-    <path d="M 812,72 L 865,-5 H 873 L 820,77 Z" opacity=".7"/>
-  </g>
-</svg>

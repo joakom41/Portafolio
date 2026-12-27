@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartelín · Pantallas digitales para locales | Joaquín Sadoc Moreno L.</title>
+  <meta name="description" content="Detalle del proyecto Cartelín: plataforma para controlar televisores de restaurantes y cafeterías desde el celular, con modo sin internet, seguridad y pruebas automáticas.">
+  <meta name="theme-color" content="#090909">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cartelín · Pantallas digitales para locales | Joaquín Sadoc Moreno L.">
+  <meta property="og:description" content="Controla las pantallas de un local desde el celular, con código de 6 dígitos para conectar televisores y reproducción continua incluso sin Wi-Fi.">
+  <meta property="og:site_name" content="Joaquín Sadoc Moreno L.">
+  <meta property="og:image" content="assets/img/cartelin-portada.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1360">
+  <meta property="og:image:height" content="860">
+  <meta property="og:image:alt" content="Cartelín · Plataforma de cartelería digital">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="es_CL">
+  <link rel="icon" href="assets/js.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script defer src="script.js?v=21"></script>
+</head>
+<body id="inicio" data-page="cartelin">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/js.svg" alt="" width="52" height="36">Joaquín Sadoc</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#tecnologias">Tecnologías</a>
+      <a href="index.html#calidad">Calidad</a>
+      <a href="index.html#sobre-mi">Sobre mí</a>
+    </nav>
+    <a class="talk" href="#contacto">Contacto <span aria-hidden="true">↓</span></a>
+    <button class="toggle" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false" hidden><span></span><span></span></button>
+  </header>
+  <main id="contenido" class="wrap case" tabindex="-1">
+    <a class="link" href="index.html#cartelin">← Volver a proyectos</a>
+    <div class="case-hero">
+      <div>
+        <p class="label">Plataforma web · v2.0</p>
+        <h1>Cartel<em>ín</em></h1>
+        <p class="intro">En muchos restaurantes y cafeterías las pantallas se actualizan con pendrives o quedan mostrando promociones vencidas cuando el equipo está ocupado. Construí Cartelín para controlar cualquier Smart TV desde el celular, programar horarios automáticos y seguir reproduciendo aunque se corte internet.</p>
+        <p class="note">Capturas reales de Cartelín v2.0 con enlaces directos al código y decisiones de arquitectura en GitHub.</p>
+        <ul class="tech-tags" aria-label="Stack técnico de Cartelín">
+          <li>React 19</li>
+          <li>TypeScript 6</li>
+          <li>Vite 8</li>
+          <li>Tailwind CSS</li>
+          <li>Supabase / PostgreSQL</li>
+          <li>Row Level Security</li>
+          <li>Cloudflare Workers</li>
+          <li>IndexedDB + SW</li>
+          <li>@dnd-kit</li>
+          <li>Vitest + Oxlint</li>
+        </ul>
+        <div class="case-call">
+          <div class="contact-actions">
+            <a class="button primary" href="index.html#demo-cartelin">
+              <b>Simular TV</b><span aria-hidden="true">↗</span>
+            </a>
+            <a class="icon-btn" href="https://github.com/joakom41/Cartelin" target="_blank" rel="noopener" aria-label="Repositorio de Cartelín en GitHub" title="Ver código en GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="link tour" type="button" aria-haspopup="dialog" hidden></button>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/img/cartelin-portada.webp" width="1360" height="860" alt="Portada real de Cartelín con selector interactivo de franjas horarias Almuerzo, Terraza y Happy Hour." fetchpriority="high">
+        <figcaption>Portada de Cartelín v2.0 con vista previa de horarios y funcionamiento sin conexión.</figcaption>
+      </figure>
+    </div>
+
+    <section class="arch-grid" aria-label="Cómo está resuelto por dentro">
+      <article class="arch-card">
+        <small>Separación de clientes · ADR-001</small>
+        <h3>Cada negocio ve solo sus datos</h3>
+        <p>Varios restaurantes comparten la misma plataforma sin poder ver información ajena: cada tabla y archivo está aislado por organización directamente en PostgreSQL (Row Level Security) a lo largo de 13 migraciones SQL.</p>
+        <a class="link" href="https://github.com/joakom41/Cartelin/blob/main/docs/adr/001-multitenancy-pool-rls.md" target="_blank" rel="noopener">Ver ADR-001 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="arch-card">
+        <small>Conexión rápida · ADR-002</small>
+        <h3>Conectar una TV en segundos</h3>
+        <p>Nadie quiere escribir direcciones largas con un control remoto. Al abrir <code>/tv</code>, la pantalla muestra un código temporal de 6 dígitos que se ingresa desde el celular para vincularla al instante.</p>
+        <a class="link" href="https://github.com/joakom41/Cartelin/blob/main/docs/adr/002-tv-pairing-codes.md" target="_blank" rel="noopener">Ver ADR-002 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="arch-card">
+        <small>Continuidad 24/7</small>
+        <h3>Sigue andando sin Wi-Fi</h3>
+        <p>Las fotos, videos y la aplicación quedan guardados en el televisor (Service Worker + IndexedDB). Si se corta internet, sigue reproduciendo sin pantallas negras y evita que la TV entre en reposo.</p>
+        <a class="link" href="https://github.com/joakom41/Cartelin/blob/main/src/pages/Display.tsx" target="_blank" rel="noopener">Ver visor TV <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="arch-card">
+        <small>Protección en el borde</small>
+        <h3>Blindaje HTTP en Cloudflare</h3>
+        <p>Un Worker en Cloudflare revisa cada visita antes de servir la app: aplica cabeceras estrictas de seguridad (CSP y HSTS), bloquea escáneres automáticos y optimiza la caché de archivos.</p>
+        <a class="link" href="https://github.com/joakom41/Cartelin/blob/main/worker/index.js" target="_blank" rel="noopener">Ver Worker <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="arch-card">
+        <small>Privacidad · Chile</small>
+        <h3>Listo para la Ley N° 21.719</h3>
+        <p>Incluye acceso en dos pasos (2FA), bloqueo tras intentos fallidos, cierre automático por inactividad, registro de auditoría, consentimiento real de cookies y formulario de derechos ARCOP.</p>
+        <a class="link" href="https://github.com/joakom41/Cartelin/blob/main/supabase/migrations/011_ley_21719_compliance_and_audit.sql" target="_blank" rel="noopener">Ver migración <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="arch-card">
+        <small>Control de calidad</small>
+        <h3>Panel completo y 20 tests</h3>
+        <p>Compresión automática de imágenes a WebP desde el navegador, ordenamiento de anuncios arrastrando tarjetas, pantallas horizontales o verticales y 20 pruebas unitarias en Vitest.</p>
+        <a class="link" href="https://github.com/joakom41/Cartelin/tree/main/src/tests" target="_blank" rel="noopener">Ver pruebas <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+
+    <section class="chapter" id="panel-cms">
+      <div class="chapter-text">
+        <p class="label">01 / 03</p>
+        <h2>Un panel simple para operar varios locales</h2>
+        <p>Todo el manejo diario se divide en tres secciones claras: pantallas activas, biblioteca compartida de fotos/videos y configuración del negocio (sucursales, logo, color de marca y límites del plan).</p>
+        <button class="link inspect" type="button" data-capture="admin-pantallas" hidden>Ver el panel por dentro <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="stills">
+        <figure id="admin-pantallas">
+          <div class="still"><img src="assets/capturas/cartelin-admin-pantallas.webp" width="1360" height="860" alt="Vista Mis Pantallas dentro del panel de Cartelín con alta guiada de televisores, cuotas del plan y controles de privacidad." loading="lazy"></div>
+          <figcaption><strong>Mis Pantallas</strong> Vista principal para conectar televisores en 3 pasos, revisar cuotas en vivo y gestionar privacidad.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/cartelin-admin-negocio.webp" width="1360" height="860" alt="Vista Mi Negocio dentro del panel de Cartelín mostrando sucursales, logo, color de marca y planes." loading="lazy"></div>
+          <figcaption><strong>Mi Negocio y marca</strong> Administración de sucursales, logo e identidad visual propia para cada organización.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="emparejamiento">
+      <div class="chapter-text">
+        <p class="label">02 / 03</p>
+        <h2>Conectar un televisor sin peleas con el control remoto</h2>
+        <p>La TV pide un código temporal de 6 letras y números fáciles de leer; desde el panel se ingresa ese código con el nombre de la pantalla (por ejemplo “TV Barra”) y el televisor comienza a reproducir automáticamente.</p>
+        <button class="link inspect" type="button" data-capture="tv-pair" hidden>Ampliar flujo de vinculación <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="stills">
+        <figure id="tv-pair">
+          <div class="still"><img src="assets/capturas/cartelin-tv-pair.webp" width="1360" height="860" alt="Pantalla /tv de Cartelín mostrando un código de 6 caracteres para emparejar el televisor desde el panel." loading="lazy"></div>
+          <figcaption><strong>Lo que muestra la TV (/tv)</strong> Código grande de 6 caracteres que espera confirmación y abre la cartelera solo.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/cartelin-admin-vincular.webp" width="1360" height="860" alt="Ventana Vincular TV por Código dentro del panel administrativo de Cartelín." loading="lazy"></div>
+          <figcaption><strong>Vinculación desde el panel</strong> Valida el código, asigna la TV a una sucursal y genera su credencial segura.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="seguridad">
+      <div class="chapter-text">
+        <p class="label">03 / 03</p>
+        <h2>Seguridad y privacidad integradas desde el inicio</h2>
+        <p>El acceso cuenta con auditoría de intentos, protección contra fuerza bruta, doble factor opcional y controles transparentes de cookies y derechos de datos conforme a la normativa chilena.</p>
+        <button class="link inspect" type="button" data-capture="login-legal" hidden>Revisar acceso y privacidad <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="stills">
+        <figure id="login-legal">
+          <div class="still"><img src="assets/capturas/cartelin-login.webp" width="1360" height="860" alt="Pantalla de acceso de Cartelín con banner de consentimiento de cookies y enlaces legales conforme a la Ley N° 21.719." loading="lazy"></div>
+          <figcaption><strong>Acceso auditado y consentimiento</strong> Control granular de cookies, políticas legales y protección de cuenta.</figcaption>
+        </figure>
+        <figure>
+          <div class="still"><img src="assets/capturas/cartelin-registro.webp" width="1360" height="860" alt="Formulario de registro self-service de Cartelín para crear una nueva cuenta de local." loading="lazy"></div>
+          <figcaption><strong>Registro autónomo</strong> Cualquier local puede crear su cuenta, configurar su primera sucursal y probar gratis.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer id="contacto" class="wrap">
+    <div class="closing">
+      <div>
+        <p class="label">Contacto</p>
+        <h2>Hablemos <em>directo.</em></h2>
+        <p>Escríbeme por correo o WhatsApp, o revisa el código completo de Cartelín en GitHub.</p>
+      </div>
+      <div class="channels">
+        <div class="contact-actions">
+          <a class="button primary" href="mailto:joakom41@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            <b>Email</b>
+          </a>
+          <button type="button" class="icon-btn" data-copy="joakom41@gmail.com" aria-label="Copiar email" title="Copiar email">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <a class="button secondary" data-call="contacto" href="https://wa.me/56937623670?text=Hola%2C%20Joaqu%C3%ADn.%20Vi%20tu%20proyecto%20Cartel%C3%ADn%20en%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">
+            <img src="assets/whatsapp.svg" alt="" width="20" height="20"><b>WhatsApp</b>
+          </a>
+          <a class="icon-btn" href="https://github.com/joakom41/Cartelin" target="_blank" rel="noopener" aria-label="Repositorio de Cartelín en GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <a class="next-case" href="caso-oam.html"><span class="label">Siguiente proyecto · Web en producción + NFC</span>OAMBChile <span aria-hidden="true">↗</span></a>
+    <div class="studio-links" role="navigation" aria-label="Proyectos del portafolio">
+      <a href="caso-cartelin.html">Cartelín</a>
+      <a href="caso-oam.html">OAMBChile</a>
+      <a href="caso-restaurante.html">Carta y reservas</a>
+      <a href="nfc.html">Pulseras y tarjetas NFC</a>
+    </div>
+    <div class="credits">
+      <span>© Joaquín Sadoc Moreno L. · Chile</span>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

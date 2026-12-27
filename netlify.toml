@@ -1,8 +1,0 @@
-[build]
-  command = "node preparar.mjs"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "24"
-  GTM_CONTAINER_ID = "GTM-NLPFCWQX"
-GOOGLE_SITE_VERIFICATION = "YEbUid-gWfOGE9gUsltRQLQM5j4FEX4YiJInsK3N1Rc"

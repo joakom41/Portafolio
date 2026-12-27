@@ -14,7 +14,7 @@ const measurementId = process.env.GA_MEASUREMENT_ID;
 const verification = process.env.GOOGLE_SITE_VERIFICATION;
 if (measurementId && !/^G-[A-Z0-9]{4,20}$/.test(measurementId)) throw Error("GA_MEASUREMENT_ID no válido.");
 if (verification && !/^[A-Za-z0-9_-]+$/.test(verification)) throw Error("GOOGLE_SITE_VERIFICATION no válido.");
-const pages = ["index","automatizacion","software","web","integraciones","nfc","caso-oam","caso-caramba","caso-restaurante"].map(name => name + ".html");
+const pages = ["index","caso-cartelin","caso-oam","caso-restaurante","nfc"].map(name => name + ".html");
 const bundles = ["style.css","script.js","nfc.css","nfc.js","analitica.js"];
 const assets = new Set();
 const files = new Map();
@@ -25,7 +25,7 @@ for (const name of [...pages,...bundles]) {
     data = data.replace("style.css?v=21", "style.css?v=22");
     if (base) {
       const canonical = new URL(name === "index.html" ? "" : name, base);
-      data = data.replace('content="assets/sadoc-studio.jpg"', 'content="' + new URL("assets/sadoc-studio.jpg", base) + '"')
+      data = data.replace(/(property="og:image"\s+content=")(assets\/[^"]+)(")/g, (_, pre, rel, post) => pre + new URL(rel, base) + post)
         .replace("</head>", '  <link rel="canonical" href="' + canonical + '">\n  <meta property="og:url" content="' + canonical + '">\n</head>');
     }
     if (base && name === "index.html" && verification) {
@@ -37,14 +37,16 @@ for (const name of [...pages,...bundles]) {
       data = data.replace("</head>", '  <meta name="studio-ga4" content="' + measurementId + '">\n  <script defer src="analitica.js?v=1"></script>\n</head>');
     }
     if (base && name === "index.html") {
-      const organization = {
-        "@context": "https://schema.org", "@type": "Organization",
-        "@id": new URL("#estudio", base).href, name: "Sadoc Studio", url: base.href,
-        logo: new URL("assets/sadoc.svg", base).href, areaServed: { "@type": "Country", name: "Chile" },
-        description: "Estudio independiente de software a medida, desarrollo web y automatización para pymes en Chile.",
-        founder: { "@type": "Person", name: "Joaquín Sadoc" }
+      const person = {
+        "@context": "https://schema.org", "@type": "Person",
+        "@id": new URL("#joaquin", base).href, name: "Joaquín Sadoc Moreno L.", url: base.href,
+        jobTitle: "Desarrollador de software",
+        email: "mailto:joakom41@gmail.com",
+        sameAs: ["https://github.com/joakom41"],
+        homeLocation: { "@type": "Country", name: "Chile" },
+        description: "Portafolio personal de Joaquín Sadoc Moreno L. Proyectos reales, arquitectura SaaS, interfaces web y automatización."
       };
-      data = data.replace("</head>", '  <script type="application/ld+json">' + JSON.stringify(organization) + '</script>\n</head>');
+      data = data.replace("</head>", '  <script type="application/ld+json">' + JSON.stringify(person) + '</script>\n</head>');
     }
     const ids = [...data.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     if (new Set(ids).size !== ids.length || data.split("<h1").length !== 2) throw Error(name);

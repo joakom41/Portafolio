@@ -109,10 +109,10 @@ function makeModel(canvas) {
     ink.stroke();
   }
   ink.fillStyle = "#fffaf0";
-  ink.font = "bold 57px Arial";
-  ink.fillText("Joaquín Sadoc",65,505);
+  ink.font = "bold 52px Arial";
+  ink.fillText("Joaquín Sadoc Moreno L.",65,505);
   ink.font = "34px Arial";
-  ink.fillText("Desarrollo web",68,560);
+  ink.fillText("Desarrollador de software",68,560);
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,texture);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
